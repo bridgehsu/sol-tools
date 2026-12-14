@@ -4,6 +4,11 @@ export {
   type PackagedToolDoc,
 } from "./catalog.generated";
 
+import { resolveToolId as resolveToolIdImpl } from "./resolveToolId";
+
+/** 从 slug 或 endpoint（/tools/<id>/execute）解析工具 id */
+export const resolveToolId = resolveToolIdImpl;
+
 import {
   PACKAGED_TOOL_DOCS,
   PACKAGED_TOOL_IDS,

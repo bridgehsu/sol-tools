@@ -10,13 +10,12 @@ Solana 生态**工具型**技能仓库。每个工具一个目录 + `SKILL.md`�
 
 ```text
 sol-tools/
-└── tools/
-    └── close-empty-accounts/
-        └── SKILL.md
+├── tools/<id>/SKILL.md     # 文档（catalog）
+└── src/pages/<id>.tsx      # 独立工具页（各工具布局不同）
 ```
 
-后台上架工具型技能时，配置路径 = **文件夹名**（如 `close-empty-accounts`）。  
-站点依赖本包后，用 id 解析文档 / 后续可执行逻辑，无需为每个新工具改前端。
+后台上架时路径 = **文件夹名**（如 `close-empty-accounts`）。  
+solskills.com 详情：顶栏技能信息 → 全宽挂载本包工具页 → 底部折叠说明 / Meta。
 
 ## 新增工具
 
