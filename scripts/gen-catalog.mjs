@@ -1,69 +1,36 @@
 #!/usr/bin/env node
 /**
- * 扫描 tools/<id>/SKILL.md，生成 src/catalog.generated.ts
- * 供 solskills.com 等商店 UI import。
+ * 扫描 packages/<id>/index.ts，生成 src/catalog.generated.ts
+ * 只收集工具路径 id；技能说明由商店后台配置，不从包内文档读取。
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const toolsDir = path.join(root, "tools");
+const packagesDir = path.join(root, "packages");
 const srcDir = path.join(root, "src");
 const outFile = path.join(srcDir, "catalog.generated.ts");
 
-const parseFrontmatter = (raw) => {
-  const text = raw.replace(/^\uFEFF/, "");
-  if (!text.startsWith("---")) {
-    return { meta: {}, body: text.trim() };
-  }
-  const end = text.indexOf("\n---", 3);
-  if (end === -1) return { meta: {}, body: text.trim() };
-  const fm = text.slice(3, end).trim();
-  const body = text.slice(end + 4).trim();
-  const meta = {};
-  for (const line of fm.split("\n")) {
-    const m = line.match(/^([\w-]+)\s*:\s*(.*)$/);
-    if (!m) continue;
-    let val = m[2].trim();
-    if (
-      (val.startsWith('"') && val.endsWith('"')) ||
-      (val.startsWith("'") && val.endsWith("'"))
-    ) {
-      try {
-        val = JSON.parse(
-          val.startsWith("'") ? JSON.stringify(val.slice(1, -1)) : val
-        );
-      } catch {
-        val = val.slice(1, -1);
-      }
-    }
-    meta[m[1]] = val;
-  }
-  return { meta, body };
-};
-
 const entries = [];
-if (!fs.existsSync(toolsDir)) {
-  console.error(`missing tools dir: ${toolsDir}`);
+if (!fs.existsSync(packagesDir)) {
+  console.error(`missing packages dir: ${packagesDir}`);
   process.exit(1);
 }
 
-for (const name of fs.readdirSync(toolsDir)) {
+for (const name of fs.readdirSync(packagesDir)) {
   if (name.startsWith(".")) continue;
-  const dir = path.join(toolsDir, name);
+  const dir = path.join(packagesDir, name);
   if (!fs.statSync(dir).isDirectory()) continue;
-  const skillMd = path.join(dir, "SKILL.md");
-  if (!fs.existsSync(skillMd)) continue;
-  const raw = fs.readFileSync(skillMd, "utf8");
-  const { meta, body } = parseFrontmatter(raw);
+  const entry = path.join(dir, "index.ts");
+  if (!fs.existsSync(entry)) continue;
   entries.push({
     id: name,
-    name: meta.name || name,
-    description: meta.description || "",
-    version: meta.version || "",
-    markdown: body || raw.trim(),
-    raw,
+    name,
+    description: "",
+    version: "",
+    markdown: "",
+    raw: "",
   });
 }
 
@@ -84,9 +51,7 @@ const lines = [
   "  name: string;",
   "  description: string;",
   "  version: string;",
-  "  /** SKILL.md 正文（已去掉 frontmatter） */",
   "  markdown: string;",
-  "  /** 含 frontmatter 的原文 */",
   "  raw: string;",
   "};",
   "",

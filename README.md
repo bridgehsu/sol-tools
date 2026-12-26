@@ -1,8 +1,8 @@
 # sol-tools
 
-Solana 生态**工具型**技能仓库。每个工具一个目录 + `SKILL.md`，供 [solskills.com](https://solskills.com) 按路径引用。
+Solana 生态**工具型**页面仓库。每个工具一个独立目录，供 [solskills.com](https://solskills.com) 按路径嵌入。
 
-文本型技能见 [`sol-skills`](https://github.com/bridgehsu/sol-skills)。
+技能说明由商店后台配置，本仓库不附带 `SKILL.md` / 工具 README。
 
 部分能力整理自 [cryptoloutre/solana-tools](https://github.com/cryptoloutre/solana-tools)（Apache-2.0），见 `NOTICE`。
 
@@ -10,24 +10,44 @@ Solana 生态**工具型**技能仓库。每个工具一个目录 + `SKILL.md`�
 
 ```text
 sol-tools/
-├── tools/<id>/SKILL.md     # 文档（catalog）
-└── src/pages/<id>.tsx      # 独立工具页（各工具布局不同）
+├── packages/<id>/     # 独立工具：页面、链上逻辑（UI 统一用 src/ui 的 shadcn 组件）
+├── src/ui/            # 共享 shadcn/ui 组件（packages 与商店共用）
+├── playground/        # 本地单页预览（不进入发布包）
+└── src/pages/registry.ts
 ```
 
-后台上架时路径 = **文件夹名**（如 `close-empty-accounts`）。  
-solskills.com 详情：顶栏技能信息 → 全宽挂载本包工具页 → 底部折叠说明 / Meta。
+后台上架时路径 = **文件夹名**（如 `close-empty-accounts`）。
+
+## 本地测试
+
+```bash
+pnpm install
+pnpm gen
+pnpm dev
+```
+
+打开 http://localhost:5173 ，再进入 `/<id>` 单独验证该工具。
+
+## 嵌入商店
+
+```ts
+import { listPackagedToolIds } from "@sol-tools/tools";
+import { getToolPage } from "@sol-tools/tools/pages";
+import { Button } from "@sol-tools/tools/ui/button"; // 或 "@sol-tools/tools/ui" 桶文件
+import "@sol-tools/tools/styles.css";
+```
 
 ## 新增工具
 
-1. 新建 `tools/<slug>/SKILL.md`（`name` 与目录名一致，小写 + 连字符）
-2. frontmatter 必填 `name`、`description`
-3. 本地执行 `pnpm gen` 刷新 catalog
-4. 发版 / 更新 solskills.com 依赖后，后台选该路径即可
+1. 新建 `packages/<slug>/`，包含 `index.ts`、页面；UI 组件从 `../../src/ui/<name>` 引用（shadcn 全量组件已内置）
+2. 在 `src/pages/registry.ts` 注册
+3. `pnpm gen` 后本地 `pnpm dev` 验证
+4. 发版并更新 solskills.com 依赖，后台选择该路径
 
 ## 打 tag
 
 ```bash
-pnpm tag              # package.json → v0.0.1
-pnpm tag 0.0.2
+pnpm tag
+pnpm tag 0.0.3
 pnpm tag --dry-run
 ```

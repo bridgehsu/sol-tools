@@ -5,9 +5,7 @@ export type PackagedToolDoc = {
   name: string;
   description: string;
   version: string;
-  /** SKILL.md 正文（已去掉 frontmatter） */
   markdown: string;
-  /** 含 frontmatter 的原文 */
   raw: string;
 };
 
@@ -15,42 +13,42 @@ export const PACKAGED_TOOL_DOCS: Record<string, PackagedToolDoc> = {
   "burn-tokens": {
     id: "burn-tokens",
     name: "burn-tokens",
-    description: "Burn SPL tokens (and optionally NFTs) on Solana, then close ATAs to reclaim rent.",
+    description: "",
     version: "",
-    markdown: "# Burn tokens\n\nBurn selected SPL token balances (and NFT mints when applicable), then close associated token accounts to reclaim rent SOL.\n\n## When to use\n\n- Clear dust / scam tokens\n- Burn NFT or fungible holdings intentionally\n\n## Notes\n\nDerived from [Solana-Tools](https://github.com/cryptoloutre/solana-tools) burn UI (Apache-2.0). Package path id: `burn-tokens`.",
-    raw: "---\nname: burn-tokens\ndescription: \"Burn SPL tokens (and optionally NFTs) on Solana, then close ATAs to reclaim rent.\"\n---\n\n# Burn tokens\n\nBurn selected SPL token balances (and NFT mints when applicable), then close associated token accounts to reclaim rent SOL.\n\n## When to use\n\n- Clear dust / scam tokens\n- Burn NFT or fungible holdings intentionally\n\n## Notes\n\nDerived from [Solana-Tools](https://github.com/cryptoloutre/solana-tools) burn UI (Apache-2.0). Package path id: `burn-tokens`.\n",
+    markdown: "",
+    raw: "",
   },
   "claim-fees": {
     id: "claim-fees",
     name: "claim-fees",
-    description: "Claim withheld token fees / rent-related balances from Solana token accounts.",
+    description: "",
     version: "",
-    markdown: "# Claim fees\n\nClaim withheld amounts or fee-related balances from token accounts where applicable.\n\n## When to use\n\n- Token-2022 / fee extension accounts with withheld amounts\n- Recover value stuck in fee fields\n\n## Notes\n\nDerived from [Solana-Tools](https://github.com/cryptoloutre/solana-tools) claim-fees UI (Apache-2.0). Package path id: `claim-fees`.",
-    raw: "---\nname: claim-fees\ndescription: \"Claim withheld token fees / rent-related balances from Solana token accounts.\"\n---\n\n# Claim fees\n\nClaim withheld amounts or fee-related balances from token accounts where applicable.\n\n## When to use\n\n- Token-2022 / fee extension accounts with withheld amounts\n- Recover value stuck in fee fields\n\n## Notes\n\nDerived from [Solana-Tools](https://github.com/cryptoloutre/solana-tools) claim-fees UI (Apache-2.0). Package path id: `claim-fees`.\n",
+    markdown: "",
+    raw: "",
   },
   "close-empty-accounts": {
     id: "close-empty-accounts",
     name: "close-empty-accounts",
-    description: "Close empty SPL token accounts on Solana and reclaim rent SOL.",
+    description: "",
     version: "",
-    markdown: "# Close empty accounts\n\nFind empty associated token accounts owned by a wallet, then close them to reclaim rent (SOL).\n\n## When to use\n\n- Wallet has many empty token accounts after trading / airdrops\n- User wants to reclaim rent without burning remaining balances\n\n## Inputs (typical)\n\n- Wallet / owner address (usually connected wallet)\n- Optional: network (mainnet / devnet)\n\n## Notes\n\nCapability described after [Solana-Tools](https://github.com/cryptoloutre/solana-tools) close-account UI (Apache-2.0). Executable UI/logic can be wired later via solskills.com Runner; this package id is the backend path: `close-empty-accounts`.",
-    raw: "---\nname: close-empty-accounts\ndescription: \"Close empty SPL token accounts on Solana and reclaim rent SOL.\"\n---\n\n# Close empty accounts\n\nFind empty associated token accounts owned by a wallet, then close them to reclaim rent (SOL).\n\n## When to use\n\n- Wallet has many empty token accounts after trading / airdrops\n- User wants to reclaim rent without burning remaining balances\n\n## Inputs (typical)\n\n- Wallet / owner address (usually connected wallet)\n- Optional: network (mainnet / devnet)\n\n## Notes\n\nCapability described after [Solana-Tools](https://github.com/cryptoloutre/solana-tools) close-account UI (Apache-2.0). Executable UI/logic can be wired later via solskills.com Runner; this package id is the backend path: `close-empty-accounts`.\n",
+    markdown: "",
+    raw: "",
   },
   "create-token": {
     id: "create-token",
     name: "create-token",
-    description: "Create an SPL token mint on Solana with basic metadata in one flow.",
+    description: "",
     version: "",
-    markdown: "# Create SPL token\n\nCreate a new SPL token mint (decimals, supply options, metadata) for listing or testing.\n\n## When to use\n\n- Launch a simple fungible token\n- Devnet experiments before mainnet\n\n## Notes\n\nDerived from [Solana-Tools](https://github.com/cryptoloutre/solana-tools) create UI (Apache-2.0). Package path id: `create-token`.",
-    raw: "---\nname: create-token\ndescription: \"Create an SPL token mint on Solana with basic metadata in one flow.\"\n---\n\n# Create SPL token\n\nCreate a new SPL token mint (decimals, supply options, metadata) for listing or testing.\n\n## When to use\n\n- Launch a simple fungible token\n- Devnet experiments before mainnet\n\n## Notes\n\nDerived from [Solana-Tools](https://github.com/cryptoloutre/solana-tools) create UI (Apache-2.0). Package path id: `create-token`.\n",
+    markdown: "",
+    raw: "",
   },
   "upload-arweave": {
     id: "upload-arweave",
     name: "upload-arweave",
-    description: "Upload a file to Arweave for permanent NFT / asset metadata hosting.",
+    description: "",
     version: "",
-    markdown: "# Upload to Arweave\n\nUpload files (images, JSON metadata) to Arweave for permanent content addressing.\n\n## When to use\n\n- Host NFT image / metadata URI\n- Need a durable content URL on Solana flows\n\n## Notes\n\nDerived from [Solana-Tools](https://github.com/cryptoloutre/solana-tools) upload UI (Apache-2.0). Package path id: `upload-arweave`.",
-    raw: "---\nname: upload-arweave\ndescription: \"Upload a file to Arweave for permanent NFT / asset metadata hosting.\"\n---\n\n# Upload to Arweave\n\nUpload files (images, JSON metadata) to Arweave for permanent content addressing.\n\n## When to use\n\n- Host NFT image / metadata URI\n- Need a durable content URL on Solana flows\n\n## Notes\n\nDerived from [Solana-Tools](https://github.com/cryptoloutre/solana-tools) upload UI (Apache-2.0). Package path id: `upload-arweave`.\n",
+    markdown: "",
+    raw: "",
   },
 };
 

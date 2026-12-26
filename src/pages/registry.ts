@@ -1,10 +1,10 @@
 "use client";
 
-import { BurnTokensPage } from "./burn-tokens";
-import { ClaimFeesPage } from "./claim-fees";
-import { CloseEmptyAccountsPage } from "./close-empty-accounts";
-import { CreateTokenPage } from "./create-token";
-import { UploadArweavePage } from "./upload-arweave";
+import { BurnTokensPage } from "../../packages/burn-tokens";
+import { ClaimFeesPage } from "../../packages/claim-fees";
+import { CloseEmptyAccountsPage } from "../../packages/close-empty-accounts";
+import { CreateTokenPage } from "../../packages/create-token";
+import { UploadArweavePage } from "../../packages/upload-arweave";
 import type { ToolPageComponent } from "./types";
 
 /** 工具 id → 独立页面组件（各工具布局不同） */
