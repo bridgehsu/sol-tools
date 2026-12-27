@@ -11,12 +11,13 @@ import {
 } from "./chain";
 import { messages } from "./messages";
 import { useT } from "@/i18n";
-import { Alert, AlertDescription } from "@/shadcn/alert";
-import { Button } from "@/shadcn/button";
-import { Card } from "@/shadcn/card";
-import { Checkbox } from "@/shadcn/checkbox";
 import { Spinner } from "@/shadcn/spinner";
-import { WalletNotice } from "@/ui/connect-wallet";
+import { ConfirmDialog } from "@/ui/confirm-dialog";
+import { ConnectPrompt } from "@/ui/connect-prompt";
+import { explorerUrl, shortId, txLinks, type ExplorerLink } from "@/ui/explorer";
+import { Feedback } from "@/ui/feedback";
+import { SelectList } from "@/ui/select-list";
+import { WalletActionButton } from "@/ui/wallet-action-button";
 
 const errorText = (err: unknown): string => {
   if (err instanceof Error) {
@@ -25,24 +26,35 @@ const errorText = (err: unknown): string => {
     const named = err.name.trim();
     if (named && named !== "Error") return named;
   }
-  const text = String(err).trim();
-  return text;
+  return String(err).trim();
 };
 
-export const BurnTokensPage = ({ onConnectWallet }: ToolPageProps) => {
+type Progress = { current: number; total: number };
+type Result = { text: string; links: ExplorerLink[] };
+
+const PREVIEW_LIMIT = 3;
+
+const holdingId = (row: TokenHolding) => row.account.toBase58();
+
+export const BurnTokensPage = (_props: ToolPageProps) => {
   const { connection } = useConnection();
   const wallet = useWallet();
   const t = useT(messages);
   const [rows, setRows] = useState<TokenHolding[]>([]);
   const [selected, setSelected] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
-  const [working, setWorking] = useState(false);
+  const [scanned, setScanned] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [progress, setProgress] = useState<Progress | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [ok, setOk] = useState("");
+  const [result, setResult] = useState<Result | null>(null);
+  const working = progress !== null;
 
   const refresh = useCallback(async () => {
     if (!wallet.publicKey) {
       setRows([]);
+      setSelected([]);
+      setScanned(false);
       return;
     }
     setLoading(true);
@@ -50,6 +62,7 @@ export const BurnTokensPage = ({ onConnectWallet }: ToolPageProps) => {
     try {
       setRows(await listHoldings(connection, wallet.publicKey));
       setSelected([]);
+      setScanned(true);
     } catch (err) {
       setError(errorText(err));
     } finally {
@@ -61,109 +74,129 @@ export const BurnTokensPage = ({ onConnectWallet }: ToolPageProps) => {
     void refresh();
   }, [refresh]);
 
-  const toggle = (id: string) => {
-    setSelected((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-    );
-  };
+  const targets = rows.filter((r) => selected.includes(holdingId(r)));
 
   const burnSelected = async () => {
     if (!wallet.publicKey) return;
-    const targets = rows.filter((r) => selected.includes(r.account.toBase58()));
     if (targets.length === 0) {
       setError(t("selectFirst"));
       return;
     }
-    setWorking(true);
+    const txs = buildBurnTransactions(wallet.publicKey, targets);
     setError(null);
-    setOk("");
+    setResult(null);
+    setProgress({ current: 1, total: txs.length });
     try {
-      const txs = buildBurnTransactions(wallet.publicKey, targets);
       const sigs: string[] = [];
-      for (const tx of txs) {
+      for (const [index, tx] of txs.entries()) {
+        setProgress({ current: index + 1, total: txs.length });
         const sig = await wallet.sendTransaction(tx, connection);
         await connection.confirmTransaction(sig, "confirmed");
         sigs.push(sig);
       }
-      setOk(t("burnedOk", { count: targets.length, sigs: sigs.join(", ") }));
+      setResult({
+        text: t("burnedOk", { count: targets.length }),
+        links: txLinks(connection.rpcEndpoint, sigs),
+      });
       await refresh();
     } catch (err) {
       setError(errorText(err));
     } finally {
-      setWorking(false);
+      setProgress(null);
     }
   };
 
+  const busyLabel =
+    progress && progress.total > 1 ? t("sending", { ...progress }) : t("burning");
+
   return (
     <div className="flex min-w-0 flex-col gap-3" data-tool-id="burn-tokens">
-      <p className="text-sm text-muted-foreground">{t("intro")}</p>
+      <div className="flex flex-wrap gap-2">
+        <WalletActionButton
+          variant="outline"
+          hint={t("scanNeedsWallet")}
+          onClick={() => void refresh()}
+          disabled={loading || working}
+        >
+          {loading ? <Spinner /> : null}
+          {loading ? t("scanning") : scanned ? t("rescan") : t("scan")}
+        </WalletActionButton>
+        <WalletActionButton
+          variant={targets.length > 0 || working ? "destructive" : "outline"}
+          disabled={working || targets.length === 0}
+          onClick={() => setConfirming(true)}
+        >
+          {working ? <Spinner /> : null}
+          {working ? busyLabel : t("burnSelected", { count: targets.length })}
+        </WalletActionButton>
+      </div>
+      {error !== null ? (
+        <Feedback tone="error" onDismiss={() => setError(null)}>
+          {error || t("failed")}
+        </Feedback>
+      ) : null}
+      {result ? (
+        <Feedback tone="success" links={result.links} onDismiss={() => setResult(null)}>
+          {result.text}
+        </Feedback>
+      ) : null}
       {!wallet.connected ? (
-        <WalletNotice onConnect={onConnectWallet} />
+        <ConnectPrompt description={t("connectToList")} />
       ) : (
-        <>
-          <div className="flex flex-wrap gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => void refresh()}
-              disabled={loading || working}
-            >
-              {loading ? <Spinner /> : null}
-              {loading ? t("scanning") : t("rescan")}
-            </Button>
-            <Button
-              type="button"
-              variant="destructive"
-              disabled={working || selected.length === 0}
-              onClick={() => void burnSelected()}
-            >
-              {working ? <Spinner /> : null}
-              {working ? t("burning") : t("burnSelected", { count: selected.length })}
-            </Button>
-          </div>
-          {error !== null ? (
-            <Alert variant="destructive">
-              <AlertDescription>{error || t("failed")}</AlertDescription>
-            </Alert>
-          ) : null}
-          {ok ? (
-            <Alert>
-              <AlertDescription className="break-all">{ok}</AlertDescription>
-            </Alert>
-          ) : null}
-          {!loading && rows.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t("empty")}</p>
-          ) : (
-            <div className="grid gap-2">
-              {rows.map((row) => {
-                const id = row.account.toBase58();
-                return (
-                  <Card key={id} className="flex items-center gap-3 p-3 shadow-none">
-                    <Checkbox
-                      checked={selected.includes(id)}
-                      onCheckedChange={() => toggle(id)}
-                    />
-                    <div className="min-w-0 flex-1">
-                      <div className="break-all font-mono text-xs">{row.mint}</div>
-                      <div className="mt-0.5 text-xs text-muted-foreground">
-                        {t("balance", { amount: formatAmount(row.amount, row.decimals) })}
-                      </div>
-                    </div>
-                    <a
-                      className="text-sm text-primary underline-offset-4 hover:underline"
-                      href={`https://solscan.io/token/${row.mint}?cluster=devnet`}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {t("view")}
-                    </a>
-                  </Card>
-                );
-              })}
-            </div>
+        <SelectList
+          items={rows}
+          getId={holdingId}
+          selected={selected}
+          onSelectedChange={setSelected}
+          loading={loading}
+          disabled={working}
+          empty={t("empty")}
+          renderItem={(row) => (
+            <>
+              <div className="break-all font-mono text-xs">{row.mint}</div>
+              <div className="mt-0.5 text-xs text-muted-foreground">
+                {t("balance", { amount: formatAmount(row.amount, row.decimals) })}
+              </div>
+            </>
           )}
-        </>
+          renderAside={(row) => (
+            <a
+              className="text-sm text-primary underline-offset-4 hover:underline"
+              href={explorerUrl(connection.rpcEndpoint, "token", row.mint)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t("view")}
+            </a>
+          )}
+        />
       )}
+      <ConfirmDialog
+        open={confirming}
+        onOpenChange={setConfirming}
+        destructive
+        title={t("confirmTitle", { count: targets.length })}
+        description={
+          <span className="grid gap-2">
+            <span>{t("confirmDesc")}</span>
+            <span className="grid gap-1 rounded-md border bg-muted/40 p-2 font-mono text-xs text-foreground">
+              {targets.slice(0, PREVIEW_LIMIT).map((row) => (
+                <span key={holdingId(row)} className="flex justify-between gap-3">
+                  <span>{shortId(row.mint, 6, 6)}</span>
+                  <span>{formatAmount(row.amount, row.decimals)}</span>
+                </span>
+              ))}
+              {targets.length > PREVIEW_LIMIT ? (
+                <span className="font-sans text-muted-foreground">
+                  {t("confirmMore", { count: targets.length - PREVIEW_LIMIT })}
+                </span>
+              ) : null}
+            </span>
+          </span>
+        }
+        confirmText={t("confirmAction")}
+        onConfirm={() => void burnSelected()}
+      />
     </div>
   );
 };

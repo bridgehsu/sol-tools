@@ -1,18 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  type ReactNode,
+} from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
-import { Alert, AlertDescription } from "@/shadcn/alert";
-import { Button, type ButtonProps } from "@/shadcn/button";
-import { cn } from "@/shadcn/cn";
-import { defineMessages, useT } from "@/i18n";
 
-const messages = defineMessages({
-  en: { connect: "Connect wallet", connecting: "Connecting…", connectFirst: "Connect your wallet first." },
-  zh: { connect: "连接钱包", connecting: "连接中…", connectFirst: "请先连接钱包。" },
-});
-
-/** 内置连接逻辑：优先 Phantom，select 生效后再 connect；宿主未传 onConnect 时使用 */
+/** 内置连接逻辑：优先 Phantom，select 生效后再 connect；宿主未提供连接入口时使用 */
 export const useConnectWallet = () => {
   const { wallets, wallet, select, connect, connected, connecting } = useWallet();
   const pendingRef = useRef(false);
@@ -35,49 +34,41 @@ export const useConnectWallet = () => {
   }, [wallets, wallet, select, connect]);
 };
 
-type ConnectWalletButtonProps = Omit<ButtonProps, "onClick"> & {
-  /** 宿主自带的连接入口（如商店的钱包选择弹窗） */
-  onConnect?: () => void;
+type ToolHost = {
+  connect: (() => void) | null;
+  overlayInsetTop: number;
 };
 
-export const ConnectWalletButton = ({
-  onConnect,
-  disabled,
+const DEFAULT_INSET = 8;
+
+const ToolHostContext = createContext<ToolHost>({ connect: null, overlayInsetTop: DEFAULT_INSET });
+
+/** 宿主（如 solskills.com）的能力注入：连接钱包入口、浮层顶部避让高度；由 registry 包装层注入 */
+export const ToolHostProvider = ({
+  onConnectWallet,
+  overlayInsetTop,
   children,
-  ...props
-}: ConnectWalletButtonProps) => {
-  const { connecting } = useWallet();
+}: {
+  onConnectWallet?: () => void;
+  overlayInsetTop?: number;
+  children: ReactNode;
+}) => {
+  const value = useMemo(
+    () => ({ connect: onConnectWallet ?? null, overlayInsetTop: overlayInsetTop ?? DEFAULT_INSET }),
+    [onConnectWallet, overlayInsetTop],
+  );
+  return <ToolHostContext.Provider value={value}>{children}</ToolHostContext.Provider>;
+};
+
+/** 宿主传了连接入口就用宿主的（如商店钱包弹窗），否则用内置逻辑 */
+export const useHostConnect = () => {
+  const { connect } = useContext(ToolHostContext);
   const fallback = useConnectWallet();
-  const t = useT(messages);
-
-  return (
-    <Button
-      type="button"
-      size="sm"
-      disabled={disabled || connecting}
-      onClick={onConnect ?? fallback}
-      {...props}
-    >
-      {connecting ? t("connecting") : (children ?? t("connect"))}
-    </Button>
-  );
+  return connect ?? fallback;
 };
 
-type WalletNoticeProps = {
-  onConnect?: () => void;
-  className?: string;
-};
-
-/** 未连接钱包时的提示条 + 连接按钮；已连接时不渲染 */
-export const WalletNotice = ({ onConnect, className }: WalletNoticeProps) => {
-  const { connected } = useWallet();
-  const t = useT(messages);
-  if (connected) return null;
-
-  return (
-    <Alert className={cn("flex items-center justify-between gap-3", className)}>
-      <AlertDescription>{t("connectFirst")}</AlertDescription>
-      <ConnectWalletButton onConnect={onConnect} className="shrink-0" />
-    </Alert>
-  );
+/** 浮层（提示气泡等）与视口的避让距离，顶部让出宿主吸顶头部 */
+export const useOverlayPadding = () => {
+  const { overlayInsetTop } = useContext(ToolHostContext);
+  return { top: overlayInsetTop, right: DEFAULT_INSET, bottom: DEFAULT_INSET, left: DEFAULT_INSET };
 };

@@ -16,7 +16,11 @@ export type FeeScan = {
   amount: bigint;
 };
 
-export type ClaimFeesErrorCode = "invalidMint" | "mintNotFound" | "notToken2022";
+export type ClaimFeesErrorCode = "invalidMint" | "mintNotFound" | "notToken2022" | "rpcUnsupported";
+
+/** 公共 RPC 通常不为 Token-2022 建二级索引，getProgramAccounts 会被拒绝 */
+const isIndexUnsupported = (err: unknown) =>
+  err instanceof Error && /secondary indexes|method unavailable|not supported/i.test(err.message);
 
 /** 业务校验错误：只带错误码，文案由页面按语言翻译 */
 export class ClaimFeesError extends Error {
@@ -42,10 +46,14 @@ export const scanWithheldFees = async (
     throw new ClaimFeesError("notToken2022");
   }
   const unpackedMint = unpackMint(mint, mintInfo, TOKEN_2022_PROGRAM_ID);
-  const accounts = await connection.getProgramAccounts(TOKEN_2022_PROGRAM_ID, {
-    commitment: "confirmed",
-    filters: [{ memcmp: { offset: 0, bytes: mintAddress } }],
-  });
+  const accounts = await connection
+    .getProgramAccounts(TOKEN_2022_PROGRAM_ID, {
+      commitment: "confirmed",
+      filters: [{ memcmp: { offset: 0, bytes: mintAddress } }],
+    })
+    .catch((err: unknown) => {
+      throw isIndexUnsupported(err) ? new ClaimFeesError("rpcUnsupported") : err;
+    });
 
   const hits: PublicKey[] = [];
   let amount = 0n;

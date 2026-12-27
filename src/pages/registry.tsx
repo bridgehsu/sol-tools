@@ -6,29 +6,36 @@ import { CloseEmptyAccountsPage } from "../../packages/close-empty-accounts";
 import { CreateTokenPage } from "../../packages/create-token";
 import { UploadArweavePage } from "../../packages/upload-arweave";
 import { LocaleProvider } from "@/i18n";
+import { ToolHostProvider } from "@/ui/connect-wallet";
 import type { ToolPageComponent, ToolPageProps } from "./types";
 
-/** 传了 locale 时为该工具页提供语言上下文；不传则沿用宿主外层的 LocaleProvider */
-const withLocale = (Page: ToolPageComponent): ToolPageComponent => {
-  const Localized = (props: ToolPageProps) =>
-    props.locale ? (
-      <LocaleProvider locale={props.locale}>
+/**
+ * 注入宿主能力：onConnectWallet / overlayInsetTop 供 WalletActionButton 等使用；
+ * 传了 locale 时提供语言上下文，不传则沿用宿主外层的 LocaleProvider。
+ */
+const withHost = (Page: ToolPageComponent): ToolPageComponent => {
+  const Hosted = (props: ToolPageProps) => {
+    const page = (
+      <ToolHostProvider
+        onConnectWallet={props.onConnectWallet}
+        overlayInsetTop={props.overlayInsetTop}
+      >
         <Page {...props} />
-      </LocaleProvider>
-    ) : (
-      <Page {...props} />
+      </ToolHostProvider>
     );
-  Localized.displayName = `Localized(${Page.displayName ?? Page.name ?? "ToolPage"})`;
-  return Localized;
+    return props.locale ? <LocaleProvider locale={props.locale}>{page}</LocaleProvider> : page;
+  };
+  Hosted.displayName = `Hosted(${Page.displayName ?? Page.name ?? "ToolPage"})`;
+  return Hosted;
 };
 
 /** 工具 id → 独立页面组件（各工具布局不同） */
 export const TOOL_PAGES: Record<string, ToolPageComponent> = {
-  "close-empty-accounts": withLocale(CloseEmptyAccountsPage),
-  "burn-tokens": withLocale(BurnTokensPage),
-  "create-token": withLocale(CreateTokenPage),
-  "upload-arweave": withLocale(UploadArweavePage),
-  "claim-fees": withLocale(ClaimFeesPage),
+  "close-empty-accounts": withHost(CloseEmptyAccountsPage),
+  "burn-tokens": withHost(BurnTokensPage),
+  "create-token": withHost(CreateTokenPage),
+  "upload-arweave": withHost(UploadArweavePage),
+  "claim-fees": withHost(ClaimFeesPage),
 };
 
 export const getToolPage = (
