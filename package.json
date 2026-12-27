@@ -10,8 +10,9 @@
     ".": "./src/index.ts",
     "./pages": "./src/pages/registry.ts",
     "./pages/*": "./src/pages/*.ts",
-    "./ui": "./src/ui/index.ts",
-    "./ui/cn": "./src/ui/cn.ts",
+    "./shadcn": "./src/shadcn/index.ts",
+    "./shadcn/cn": "./src/shadcn/cn.ts",
+    "./shadcn/*": "./src/shadcn/*.tsx",
     "./ui/*": "./src/ui/*.tsx",
     "./styles.css": "./src/styles.css"
   },

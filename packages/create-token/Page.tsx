@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
-import type { ToolPageProps } from "@sol-tools/tools/pages/types";
+import type { ToolPageProps } from "@/pages/types";
 import { buildCreateTokenTx } from "./chain";
-import { Alert, AlertDescription } from "@sol-tools/tools/ui";
-import { Button } from "@sol-tools/tools/ui";
-import { Input } from "@sol-tools/tools/ui";
-import { Label } from "@sol-tools/tools/ui";
-import { Spinner } from "@sol-tools/tools/ui";
+import { Alert, AlertDescription } from "@/shadcn/alert";
+import { Button } from "@/shadcn/button";
+import { Input } from "@/shadcn/input";
+import { Label } from "@/shadcn/label";
+import { Spinner } from "@/shadcn/spinner";
+import { WalletNotice } from "@/ui/connect-wallet";
 
 const errorText = (err: unknown): string => {
   if (err instanceof Error) {
@@ -21,7 +22,7 @@ const errorText = (err: unknown): string => {
   return text || "操作失败";
 };
 
-export const CreateTokenPage = (_props: ToolPageProps) => {
+export const CreateTokenPage = ({ onConnectWallet }: ToolPageProps) => {
   const { connection } = useConnection();
   const wallet = useWallet();
   const [name, setName] = useState("My Token");
@@ -69,11 +70,7 @@ export const CreateTokenPage = (_props: ToolPageProps) => {
       <p className="text-sm text-muted-foreground">
         填写精度与初始供应量，连接钱包后创建 SPL Token 并铸造到你的账户。
       </p>
-      {!wallet.connected ? (
-        <Alert>
-          <AlertDescription>请先连接钱包。</AlertDescription>
-        </Alert>
-      ) : null}
+      <WalletNotice onConnect={onConnectWallet} />
       <div className="grid max-w-lg gap-3">
         <div className="grid gap-1.5">
           <Label htmlFor="ct-name">名称</Label>

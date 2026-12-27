@@ -2,12 +2,13 @@
 
 import { useRef, useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
-import type { ToolPageProps } from "@sol-tools/tools/pages/types";
+import type { ToolPageProps } from "@/pages/types";
 import { estimateUploadCostSol, uploadFile, type UploadNetwork } from "./chain";
-import { Alert, AlertDescription } from "@sol-tools/tools/ui";
-import { Button } from "@sol-tools/tools/ui";
-import { Card } from "@sol-tools/tools/ui";
-import { Spinner } from "@sol-tools/tools/ui";
+import { Alert, AlertDescription } from "@/shadcn/alert";
+import { Button } from "@/shadcn/button";
+import { Card } from "@/shadcn/card";
+import { Spinner } from "@/shadcn/spinner";
+import { WalletNotice } from "@/ui/connect-wallet";
 
 const errorText = (err: unknown): string => {
   if (err instanceof Error) {
@@ -23,7 +24,7 @@ const errorText = (err: unknown): string => {
 const detectNetwork = (endpoint: string): UploadNetwork =>
   endpoint.includes("devnet") ? "devnet" : "mainnet";
 
-export const UploadArweavePage = (_props: ToolPageProps) => {
+export const UploadArweavePage = ({ onConnectWallet }: ToolPageProps) => {
   const { connection } = useConnection();
   const wallet = useWallet();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -66,11 +67,7 @@ export const UploadArweavePage = (_props: ToolPageProps) => {
       <p className="text-sm text-muted-foreground">
         选择图片或 JSON 文件，通过 Irys 上传到 Arweave，得到可引用的永久 URI。
       </p>
-      {!wallet.connected ? (
-        <Alert>
-          <AlertDescription>请先连接钱包。</AlertDescription>
-        </Alert>
-      ) : null}
+      <WalletNotice onConnect={onConnectWallet} />
       <Card
         className="cursor-pointer border-dashed p-6 text-center text-sm text-muted-foreground shadow-none"
         onClick={() => inputRef.current?.click()}

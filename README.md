@@ -10,8 +10,9 @@ Solana 生态**工具型**页面仓库。每个工具一个独立目录，供 [s
 
 ```text
 sol-tools/
-├── packages/<id>/     # 独立工具：页面、链上逻辑（UI 统一用 src/ui 的 shadcn 组件）
-├── src/ui/            # 共享 shadcn/ui 组件（packages 与商店共用）
+├── packages/<id>/     # 独立工具：页面、链上逻辑（UI 统一用 src/shadcn 组件）
+├── src/shadcn/        # 共享 shadcn/ui 组件（packages 与商店共用）
+├── src/ui/            # 工具页共用业务组件（如 connect-wallet）
 ├── playground/        # 本地单页预览（不进入发布包）
 └── src/pages/registry.ts
 ```
@@ -33,13 +34,19 @@ pnpm dev
 ```ts
 import { listPackagedToolIds } from "@sol-tools/tools";
 import { getToolPage } from "@sol-tools/tools/pages";
-import { Button } from "@sol-tools/tools/ui/button"; // 或 "@sol-tools/tools/ui" 桶文件
+import { Button } from "@sol-tools/tools/shadcn/button"; // 或 "@sol-tools/tools/shadcn" 桶文件
 import "@sol-tools/tools/styles.css";
+```
+
+包内源码用 `@/*` 指向 `src/*`。商店编译包源码时需在 `tsconfig.json` 的 `paths` 里追加回退位置：
+
+```json
+"@/*": ["./src/*", "./node_modules/@sol-tools/tools/src/*"]
 ```
 
 ## 新增工具
 
-1. 新建 `packages/<slug>/`，包含 `index.ts`、页面；UI 组件从 `../../src/ui/<name>` 引用（shadcn 全量组件已内置）
+1. 新建 `packages/<slug>/`，包含 `index.ts`、页面；UI 组件从 `@/shadcn/<name>` 引用（shadcn 全量组件已内置）
 2. 在 `src/pages/registry.ts` 注册
 3. `pnpm gen` 后本地 `pnpm dev` 验证
 4. 发版并更新 solskills.com 依赖，后台选择该路径

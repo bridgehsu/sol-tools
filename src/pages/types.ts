@@ -7,6 +7,8 @@ export type ToolPageProps = {
   title?: string;
   /** 一句话简介（可选） */
   remark?: string;
+  /** 宿主的连接钱包入口；不传时工具页用内置逻辑（优先 Phantom） */
+  onConnectWallet?: () => void;
 };
 
 export type ToolPageComponent = ComponentType<ToolPageProps>;

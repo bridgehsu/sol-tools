@@ -10,6 +10,7 @@ import { SolflareWalletAdapter } from "@solana/wallet-adapter-solflare";
 import { clusterApiUrl } from "@solana/web3.js";
 import { listPackagedToolIds } from "../src/index";
 import { getToolPage } from "../src/pages/registry";
+import { useConnectWallet } from "../src/ui/connect-wallet";
 
 type NetworkId = "devnet" | "mainnet-beta";
 
@@ -27,29 +28,8 @@ const readToolId = () => {
 };
 
 const WalletButton = () => {
-  const {
-    wallets,
-    wallet,
-    select,
-    connect,
-    disconnect,
-    connected,
-    publicKey,
-    connecting,
-  } = useWallet();
-
-  useEffect(() => {
-    if (wallet && !connected && !connecting) {
-      void connect().catch(() => undefined);
-    }
-  }, [wallet, connected, connecting, connect]);
-
-  const onConnect = () => {
-    const preferred =
-      wallets.find((w) => w.adapter.name === "Phantom") ?? wallets[0];
-    if (!preferred) return;
-    select(preferred.adapter.name);
-  };
+  const { disconnect, connected, publicKey, connecting } = useWallet();
+  const onConnect = useConnectWallet();
 
   if (connected && publicKey) {
     const addr = publicKey.toBase58();

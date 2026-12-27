@@ -1,2 +1,2 @@
-/* 工具页与商店共用 src/ui 下的 shadcn 组件。
+/* 工具页与商店共用 src/shadcn 下的 shadcn 组件。
    商店由自身 Tailwind 扫描包源码生成样式；playground 使用 playground/index.css。 */

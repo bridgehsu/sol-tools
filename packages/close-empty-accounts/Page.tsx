@@ -2,18 +2,19 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
-import type { ToolPageProps } from "@sol-tools/tools/pages/types";
+import type { ToolPageProps } from "@/pages/types";
 import {
   buildCloseTransactions,
   lamportsToSol,
   listEmptyAccounts,
   type EmptyAccount,
 } from "./chain";
-import { Alert, AlertDescription } from "@sol-tools/tools/ui";
-import { Button } from "@sol-tools/tools/ui";
-import { Card } from "@sol-tools/tools/ui";
-import { Checkbox } from "@sol-tools/tools/ui";
-import { Spinner } from "@sol-tools/tools/ui";
+import { Alert, AlertDescription } from "@/shadcn/alert";
+import { Button } from "@/shadcn/button";
+import { Card } from "@/shadcn/card";
+import { Checkbox } from "@/shadcn/checkbox";
+import { Spinner } from "@/shadcn/spinner";
+import { WalletNotice } from "@/ui/connect-wallet";
 
 const errorText = (err: unknown): string => {
   if (err instanceof Error) {
@@ -26,7 +27,7 @@ const errorText = (err: unknown): string => {
   return text || "操作失败";
 };
 
-export const CloseEmptyAccountsPage = (_props: ToolPageProps) => {
+export const CloseEmptyAccountsPage = ({ onConnectWallet }: ToolPageProps) => {
   const { connection } = useConnection();
   const wallet = useWallet();
   const [rows, setRows] = useState<EmptyAccount[]>([]);
@@ -99,9 +100,7 @@ export const CloseEmptyAccountsPage = (_props: ToolPageProps) => {
         扫描钱包下余额为 0 的 SPL / Token-2022 账户，关闭后回收租金。
       </p>
       {!wallet.connected ? (
-        <Alert>
-          <AlertDescription>请先连接钱包。</AlertDescription>
-        </Alert>
+        <WalletNotice onConnect={onConnectWallet} />
       ) : (
         <>
           <div className="flex flex-wrap gap-2">

@@ -10,9 +10,10 @@ export default defineConfig({
   root: path.join(root, "playground"),
   plugins: [react(), nodePolyfills({ globals: { Buffer: true, global: true, process: true } })],
   resolve: {
-    alias: {
-      "@sol-tools/tools": path.join(root, "src"),
-    },
+    alias: [
+      { find: "@sol-tools/tools", replacement: path.join(root, "src") },
+      { find: /^@\//, replacement: `${path.join(root, "src")}/` },
+    ],
   },
   css: {
     postcss: root,

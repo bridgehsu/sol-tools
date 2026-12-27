@@ -2,18 +2,19 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
-import type { ToolPageProps } from "@sol-tools/tools/pages/types";
+import type { ToolPageProps } from "@/pages/types";
 import {
   buildBurnTransactions,
   formatAmount,
   listHoldings,
   type TokenHolding,
 } from "./chain";
-import { Alert, AlertDescription } from "@sol-tools/tools/ui";
-import { Button } from "@sol-tools/tools/ui";
-import { Card } from "@sol-tools/tools/ui";
-import { Checkbox } from "@sol-tools/tools/ui";
-import { Spinner } from "@sol-tools/tools/ui";
+import { Alert, AlertDescription } from "@/shadcn/alert";
+import { Button } from "@/shadcn/button";
+import { Card } from "@/shadcn/card";
+import { Checkbox } from "@/shadcn/checkbox";
+import { Spinner } from "@/shadcn/spinner";
+import { WalletNotice } from "@/ui/connect-wallet";
 
 const errorText = (err: unknown): string => {
   if (err instanceof Error) {
@@ -26,7 +27,7 @@ const errorText = (err: unknown): string => {
   return text || "操作失败";
 };
 
-export const BurnTokensPage = (_props: ToolPageProps) => {
+export const BurnTokensPage = ({ onConnectWallet }: ToolPageProps) => {
   const { connection } = useConnection();
   const wallet = useWallet();
   const [rows, setRows] = useState<TokenHolding[]>([]);
@@ -96,9 +97,7 @@ export const BurnTokensPage = (_props: ToolPageProps) => {
         勾选持仓后销毁余额，并关闭对应 Token 账户以回收租金。此操作不可撤销。
       </p>
       {!wallet.connected ? (
-        <Alert>
-          <AlertDescription>请先连接钱包。</AlertDescription>
-        </Alert>
+        <WalletNotice onConnect={onConnectWallet} />
       ) : (
         <>
           <div className="flex flex-wrap gap-2">
