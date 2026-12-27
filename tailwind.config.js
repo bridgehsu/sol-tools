@@ -2,7 +2,7 @@
 export default {
   darkMode: "class",
   content: [
-    "./playground/*.{js,ts,jsx,tsx}",
+    "./playground/src/**/*.{js,ts,jsx,tsx}",
     "./packages/**/*.{js,ts,jsx,tsx}",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],

@@ -8,7 +8,8 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./pages": "./src/pages/registry.ts",
+    "./pages": "./src/pages/registry.tsx",
+    "./i18n": "./src/i18n/index.tsx",
     "./pages/*": "./src/pages/*.ts",
     "./shadcn": "./src/shadcn/index.ts",
     "./shadcn/cn": "./src/shadcn/cn.ts",

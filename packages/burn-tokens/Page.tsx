@@ -9,6 +9,8 @@ import {
   listHoldings,
   type TokenHolding,
 } from "./chain";
+import { messages } from "./messages";
+import { useT } from "@/i18n";
 import { Alert, AlertDescription } from "@/shadcn/alert";
 import { Button } from "@/shadcn/button";
 import { Card } from "@/shadcn/card";
@@ -24,17 +26,18 @@ const errorText = (err: unknown): string => {
     if (named && named !== "Error") return named;
   }
   const text = String(err).trim();
-  return text || "操作失败";
+  return text;
 };
 
 export const BurnTokensPage = ({ onConnectWallet }: ToolPageProps) => {
   const { connection } = useConnection();
   const wallet = useWallet();
+  const t = useT(messages);
   const [rows, setRows] = useState<TokenHolding[]>([]);
   const [selected, setSelected] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [working, setWorking] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState("");
 
   const refresh = useCallback(async () => {
@@ -43,7 +46,7 @@ export const BurnTokensPage = ({ onConnectWallet }: ToolPageProps) => {
       return;
     }
     setLoading(true);
-    setError("");
+    setError(null);
     try {
       setRows(await listHoldings(connection, wallet.publicKey));
       setSelected([]);
@@ -68,11 +71,11 @@ export const BurnTokensPage = ({ onConnectWallet }: ToolPageProps) => {
     if (!wallet.publicKey) return;
     const targets = rows.filter((r) => selected.includes(r.account.toBase58()));
     if (targets.length === 0) {
-      setError("请先勾选要销毁的代币");
+      setError(t("selectFirst"));
       return;
     }
     setWorking(true);
-    setError("");
+    setError(null);
     setOk("");
     try {
       const txs = buildBurnTransactions(wallet.publicKey, targets);
@@ -82,7 +85,7 @@ export const BurnTokensPage = ({ onConnectWallet }: ToolPageProps) => {
         await connection.confirmTransaction(sig, "confirmed");
         sigs.push(sig);
       }
-      setOk(`已销毁并关闭 ${targets.length} 个账户。签名：${sigs.join(", ")}`);
+      setOk(t("burnedOk", { count: targets.length, sigs: sigs.join(", ") }));
       await refresh();
     } catch (err) {
       setError(errorText(err));
@@ -93,9 +96,7 @@ export const BurnTokensPage = ({ onConnectWallet }: ToolPageProps) => {
 
   return (
     <div className="flex min-w-0 flex-col gap-3" data-tool-id="burn-tokens">
-      <p className="text-sm text-muted-foreground">
-        勾选持仓后销毁余额，并关闭对应 Token 账户以回收租金。此操作不可撤销。
-      </p>
+      <p className="text-sm text-muted-foreground">{t("intro")}</p>
       {!wallet.connected ? (
         <WalletNotice onConnect={onConnectWallet} />
       ) : (
@@ -108,7 +109,7 @@ export const BurnTokensPage = ({ onConnectWallet }: ToolPageProps) => {
               disabled={loading || working}
             >
               {loading ? <Spinner /> : null}
-              {loading ? "扫描中…" : "重新扫描"}
+              {loading ? t("scanning") : t("rescan")}
             </Button>
             <Button
               type="button"
@@ -117,12 +118,12 @@ export const BurnTokensPage = ({ onConnectWallet }: ToolPageProps) => {
               onClick={() => void burnSelected()}
             >
               {working ? <Spinner /> : null}
-              {working ? "销毁中…" : `销毁所选（${selected.length}）`}
+              {working ? t("burning") : t("burnSelected", { count: selected.length })}
             </Button>
           </div>
-          {error ? (
+          {error !== null ? (
             <Alert variant="destructive">
-              <AlertDescription>{error}</AlertDescription>
+              <AlertDescription>{error || t("failed")}</AlertDescription>
             </Alert>
           ) : null}
           {ok ? (
@@ -131,7 +132,7 @@ export const BurnTokensPage = ({ onConnectWallet }: ToolPageProps) => {
             </Alert>
           ) : null}
           {!loading && rows.length === 0 ? (
-            <p className="text-sm text-muted-foreground">没有可销毁的持仓。</p>
+            <p className="text-sm text-muted-foreground">{t("empty")}</p>
           ) : (
             <div className="grid gap-2">
               {rows.map((row) => {
@@ -145,7 +146,7 @@ export const BurnTokensPage = ({ onConnectWallet }: ToolPageProps) => {
                     <div className="min-w-0 flex-1">
                       <div className="break-all font-mono text-xs">{row.mint}</div>
                       <div className="mt-0.5 text-xs text-muted-foreground">
-                        余额 {formatAmount(row.amount, row.decimals)}
+                        {t("balance", { amount: formatAmount(row.amount, row.decimals) })}
                       </div>
                     </div>
                     <a
@@ -154,7 +155,7 @@ export const BurnTokensPage = ({ onConnectWallet }: ToolPageProps) => {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      查看
+                      {t("view")}
                     </a>
                   </Card>
                 );

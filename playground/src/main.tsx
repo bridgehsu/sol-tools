@@ -2,8 +2,10 @@ import { Buffer } from "buffer";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { App } from "./App";
-import "./index.css";
-import "./playground.css";
+import "./styles/index.css";
+import "./styles/layout.css";
+import "./styles/home.css";
+import "./styles/tool.css";
 
 window.Buffer = Buffer;
 

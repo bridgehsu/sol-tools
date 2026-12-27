@@ -5,6 +5,12 @@ import { useWallet } from "@solana/wallet-adapter-react";
 import { Alert, AlertDescription } from "@/shadcn/alert";
 import { Button, type ButtonProps } from "@/shadcn/button";
 import { cn } from "@/shadcn/cn";
+import { defineMessages, useT } from "@/i18n";
+
+const messages = defineMessages({
+  en: { connect: "Connect wallet", connecting: "Connecting…", connectFirst: "Connect your wallet first." },
+  zh: { connect: "连接钱包", connecting: "连接中…", connectFirst: "请先连接钱包。" },
+});
 
 /** 内置连接逻辑：优先 Phantom，select 生效后再 connect；宿主未传 onConnect 时使用 */
 export const useConnectWallet = () => {
@@ -42,6 +48,7 @@ export const ConnectWalletButton = ({
 }: ConnectWalletButtonProps) => {
   const { connecting } = useWallet();
   const fallback = useConnectWallet();
+  const t = useT(messages);
 
   return (
     <Button
@@ -51,7 +58,7 @@ export const ConnectWalletButton = ({
       onClick={onConnect ?? fallback}
       {...props}
     >
-      {connecting ? "连接中…" : (children ?? "连接钱包")}
+      {connecting ? t("connecting") : (children ?? t("connect"))}
     </Button>
   );
 };
@@ -64,11 +71,12 @@ type WalletNoticeProps = {
 /** 未连接钱包时的提示条 + 连接按钮；已连接时不渲染 */
 export const WalletNotice = ({ onConnect, className }: WalletNoticeProps) => {
   const { connected } = useWallet();
+  const t = useT(messages);
   if (connected) return null;
 
   return (
     <Alert className={cn("flex items-center justify-between gap-3", className)}>
-      <AlertDescription>请先连接钱包。</AlertDescription>
+      <AlertDescription>{t("connectFirst")}</AlertDescription>
       <ConnectWalletButton onConnect={onConnect} className="shrink-0" />
     </Alert>
   );

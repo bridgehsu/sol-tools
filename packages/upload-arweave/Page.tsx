@@ -3,23 +3,35 @@
 import { useRef, useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import type { ToolPageProps } from "@/pages/types";
-import { estimateUploadCostSol, uploadFile, type UploadNetwork } from "./chain";
+import {
+  UploadError,
+  estimateUploadCostSol,
+  uploadFile,
+  type UploadNetwork,
+} from "./chain";
+import { messages } from "./messages";
+import { useT, type Translate } from "@/i18n";
 import { Alert, AlertDescription } from "@/shadcn/alert";
 import { Button } from "@/shadcn/button";
 import { Card } from "@/shadcn/card";
 import { Spinner } from "@/shadcn/spinner";
 import { WalletNotice } from "@/ui/connect-wallet";
 
-const errorText = (err: unknown): string => {
+type ToolError = { code: UploadError["code"] } | { text: string };
+
+const toToolError = (err: unknown): ToolError => {
+  if (err instanceof UploadError) return { code: err.code };
   if (err instanceof Error) {
     const message = err.message.trim();
-    if (message) return message;
+    if (message) return { text: message };
     const named = err.name.trim();
-    if (named && named !== "Error") return named;
+    if (named && named !== "Error") return { text: named };
   }
-  const text = String(err).trim();
-  return text || "操作失败";
+  return { text: String(err).trim() };
 };
+
+const renderError = (error: ToolError, t: Translate<keyof typeof messages.en>) =>
+  "code" in error ? t(error.code) : error.text || t("failed");
 
 const detectNetwork = (endpoint: string): UploadNetwork =>
   endpoint.includes("devnet") ? "devnet" : "mainnet";
@@ -27,36 +39,37 @@ const detectNetwork = (endpoint: string): UploadNetwork =>
 export const UploadArweavePage = ({ onConnectWallet }: ToolPageProps) => {
   const { connection } = useConnection();
   const wallet = useWallet();
+  const t = useT(messages);
   const inputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [cost, setCost] = useState<number | null>(null);
   const [uri, setUri] = useState("");
   const [working, setWorking] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<ToolError | null>(null);
 
   const pick = async (next: File | null) => {
     setFile(next);
     setUri("");
-    setError("");
+    setError(null);
     setCost(null);
     if (!next || !wallet.connected) return;
     try {
       const network = detectNetwork(connection.rpcEndpoint);
       setCost(await estimateUploadCostSol(connection.rpcEndpoint, wallet, network, next));
     } catch (err) {
-      setError(errorText(err));
+      setError(toToolError(err));
     }
   };
 
   const upload = async () => {
     if (!file) return;
     setWorking(true);
-    setError("");
+    setError(null);
     try {
       const network = detectNetwork(connection.rpcEndpoint);
       setUri(await uploadFile(connection.rpcEndpoint, wallet, network, file));
     } catch (err) {
-      setError(errorText(err));
+      setError(toToolError(err));
     } finally {
       setWorking(false);
     }
@@ -64,15 +77,13 @@ export const UploadArweavePage = ({ onConnectWallet }: ToolPageProps) => {
 
   return (
     <div className="flex min-w-0 flex-col gap-3" data-tool-id="upload-arweave">
-      <p className="text-sm text-muted-foreground">
-        选择图片或 JSON 文件，通过 Irys 上传到 Arweave，得到可引用的永久 URI。
-      </p>
+      <p className="text-sm text-muted-foreground">{t("intro")}</p>
       <WalletNotice onConnect={onConnectWallet} />
       <Card
         className="cursor-pointer border-dashed p-6 text-center text-sm text-muted-foreground shadow-none"
         onClick={() => inputRef.current?.click()}
       >
-        {file ? file.name : "点击选择文件"}
+        {file ? file.name : t("pickFile")}
         <input
           ref={inputRef}
           className="hidden"
@@ -80,7 +91,9 @@ export const UploadArweavePage = ({ onConnectWallet }: ToolPageProps) => {
           onChange={(e) => void pick(e.target.files?.[0] ?? null)}
         />
       </Card>
-      {cost != null ? <p className="text-sm text-muted-foreground">预估费用约 {cost} SOL</p> : null}
+      {cost != null ? (
+        <p className="text-sm text-muted-foreground">{t("cost", { sol: cost })}</p>
+      ) : null}
       <div className="flex flex-wrap gap-2">
         <Button
           type="button"
@@ -88,13 +101,13 @@ export const UploadArweavePage = ({ onConnectWallet }: ToolPageProps) => {
           onClick={() => void upload()}
         >
           {working ? <Spinner /> : null}
-          {working ? "上传中…" : "上传"}
+          {working ? t("uploading") : t("upload")}
         </Button>
       </div>
       {uri ? (
         <Alert>
           <AlertDescription className="break-all">
-            上传成功：
+            {t("uploaded")}
             <a className="text-primary underline-offset-4 hover:underline" href={uri} target="_blank" rel="noreferrer">
               {uri}
             </a>
@@ -103,7 +116,7 @@ export const UploadArweavePage = ({ onConnectWallet }: ToolPageProps) => {
       ) : null}
       {error ? (
         <Alert variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
+          <AlertDescription>{renderError(error, t)}</AlertDescription>
         </Alert>
       ) : null}
     </div>

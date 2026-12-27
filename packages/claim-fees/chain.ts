@@ -16,6 +16,16 @@ export type FeeScan = {
   amount: bigint;
 };
 
+export type ClaimFeesErrorCode = "invalidMint" | "mintNotFound" | "notToken2022";
+
+/** 业务校验错误：只带错误码，文案由页面按语言翻译 */
+export class ClaimFeesError extends Error {
+  constructor(readonly code: ClaimFeesErrorCode) {
+    super(code);
+    this.name = "ClaimFeesError";
+  }
+}
+
 export const scanWithheldFees = async (
   connection: Connection,
   mintAddress: string
@@ -24,12 +34,12 @@ export const scanWithheldFees = async (
   try {
     mint = new PublicKey(mintAddress);
   } catch {
-    throw new Error("Mint 地址格式无效");
+    throw new ClaimFeesError("invalidMint");
   }
   const mintInfo = await connection.getAccountInfo(mint);
-  if (!mintInfo) throw new Error("找不到该 Mint 账户");
+  if (!mintInfo) throw new ClaimFeesError("mintNotFound");
   if (!mintInfo.owner.equals(TOKEN_2022_PROGRAM_ID)) {
-    throw new Error("该 Mint 不是 Token-2022 账户");
+    throw new ClaimFeesError("notToken2022");
   }
   const unpackedMint = unpackMint(mint, mintInfo, TOKEN_2022_PROGRAM_ID);
   const accounts = await connection.getProgramAccounts(TOKEN_2022_PROGRAM_ID, {

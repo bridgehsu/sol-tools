@@ -9,6 +9,8 @@ import {
   listEmptyAccounts,
   type EmptyAccount,
 } from "./chain";
+import { messages } from "./messages";
+import { useT } from "@/i18n";
 import { Alert, AlertDescription } from "@/shadcn/alert";
 import { Button } from "@/shadcn/button";
 import { Card } from "@/shadcn/card";
@@ -24,17 +26,18 @@ const errorText = (err: unknown): string => {
     if (named && named !== "Error") return named;
   }
   const text = String(err).trim();
-  return text || "操作失败";
+  return text;
 };
 
 export const CloseEmptyAccountsPage = ({ onConnectWallet }: ToolPageProps) => {
   const { connection } = useConnection();
   const wallet = useWallet();
+  const t = useT(messages);
   const [rows, setRows] = useState<EmptyAccount[]>([]);
   const [selected, setSelected] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [working, setWorking] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState("");
 
   const refresh = useCallback(async () => {
@@ -43,7 +46,7 @@ export const CloseEmptyAccountsPage = ({ onConnectWallet }: ToolPageProps) => {
       return;
     }
     setLoading(true);
-    setError("");
+    setError(null);
     try {
       const next = await listEmptyAccounts(connection, wallet.publicKey);
       setRows(next);
@@ -68,11 +71,11 @@ export const CloseEmptyAccountsPage = ({ onConnectWallet }: ToolPageProps) => {
   const closeRows = async (targets: EmptyAccount[]) => {
     if (!wallet.publicKey || !wallet.sendTransaction) return;
     if (targets.length === 0) {
-      setError("请先勾选要关闭的空账户");
+      setError(t("selectFirst"));
       return;
     }
     setWorking(true);
-    setError("");
+    setError(null);
     setOk("");
     try {
       const txs = buildCloseTransactions(wallet.publicKey, targets);
@@ -82,7 +85,7 @@ export const CloseEmptyAccountsPage = ({ onConnectWallet }: ToolPageProps) => {
         await connection.confirmTransaction(sig, "confirmed");
         sigs.push(sig);
       }
-      setOk(`已关闭 ${targets.length} 个账户。签名：${sigs.join(", ")}`);
+      setOk(t("closedOk", { count: targets.length, sigs: sigs.join(", ") }));
       await refresh();
     } catch (err) {
       setError(errorText(err));
@@ -96,9 +99,7 @@ export const CloseEmptyAccountsPage = ({ onConnectWallet }: ToolPageProps) => {
 
   return (
     <div className="flex min-w-0 flex-col gap-3" data-tool-id="close-empty-accounts">
-      <p className="text-sm text-muted-foreground">
-        扫描钱包下余额为 0 的 SPL / Token-2022 账户，关闭后回收租金。
-      </p>
+      <p className="text-sm text-muted-foreground">{t("intro")}</p>
       {!wallet.connected ? (
         <WalletNotice onConnect={onConnectWallet} />
       ) : (
@@ -111,7 +112,7 @@ export const CloseEmptyAccountsPage = ({ onConnectWallet }: ToolPageProps) => {
               disabled={loading || working}
             >
               {loading ? <Spinner /> : null}
-              {loading ? "扫描中…" : "重新扫描"}
+              {loading ? t("scanning") : t("rescan")}
             </Button>
             <Button
               type="button"
@@ -119,7 +120,7 @@ export const CloseEmptyAccountsPage = ({ onConnectWallet }: ToolPageProps) => {
               onClick={() => void closeRows(selectedRows)}
             >
               {working ? <Spinner /> : null}
-              {working ? "关闭中…" : `关闭所选（${selectedRows.length}）`}
+              {working ? t("closing") : t("closeSelected", { count: selectedRows.length })}
             </Button>
             <Button
               type="button"
@@ -127,15 +128,17 @@ export const CloseEmptyAccountsPage = ({ onConnectWallet }: ToolPageProps) => {
               disabled={working || rows.length === 0}
               onClick={() => void closeRows(rows)}
             >
-              关闭全部
+              {t("closeAll")}
             </Button>
           </div>
           {selectedRows.length > 0 ? (
-            <p className="text-sm text-muted-foreground">预计回收约 {lamportsToSol(reclaim)} SOL</p>
+            <p className="text-sm text-muted-foreground">
+              {t("reclaim", { sol: lamportsToSol(reclaim) })}
+            </p>
           ) : null}
-          {error ? (
+          {error !== null ? (
             <Alert variant="destructive">
-              <AlertDescription>{error}</AlertDescription>
+              <AlertDescription>{error || t("failed")}</AlertDescription>
             </Alert>
           ) : null}
           {ok ? (
@@ -144,7 +147,7 @@ export const CloseEmptyAccountsPage = ({ onConnectWallet }: ToolPageProps) => {
             </Alert>
           ) : null}
           {!loading && rows.length === 0 ? (
-            <p className="text-sm text-muted-foreground">没有可关闭的空账户。</p>
+            <p className="text-sm text-muted-foreground">{t("empty")}</p>
           ) : (
             <div className="grid gap-2">
               {rows.map((row) => {
@@ -167,7 +170,7 @@ export const CloseEmptyAccountsPage = ({ onConnectWallet }: ToolPageProps) => {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      查看
+                      {t("view")}
                     </a>
                   </Card>
                 );

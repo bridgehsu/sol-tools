@@ -4,11 +4,14 @@ import { useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import type { ToolPageProps } from "@/pages/types";
 import {
+  ClaimFeesError,
   buildClaimTransactions,
   formatTokenAmount,
   scanWithheldFees,
   type FeeScan,
 } from "./chain";
+import { messages } from "./messages";
+import { useT, type Translate } from "@/i18n";
 import { Alert, AlertDescription } from "@/shadcn/alert";
 import { Button } from "@/shadcn/button";
 import { Input } from "@/shadcn/input";
@@ -16,40 +19,42 @@ import { Label } from "@/shadcn/label";
 import { Spinner } from "@/shadcn/spinner";
 import { WalletNotice } from "@/ui/connect-wallet";
 
-const errorText = (err: unknown): string => {
+type ToolError = { code: ClaimFeesError["code"] } | { text: string };
+
+const toToolError = (err: unknown): ToolError => {
+  if (err instanceof ClaimFeesError) return { code: err.code };
   if (err instanceof Error) {
     const message = err.message.trim();
-    if (message) return message;
+    if (message) return { text: message };
     const named = err.name.trim();
-    if (named && named !== "Error") return named;
+    if (named && named !== "Error") return { text: named };
   }
-  const text = String(err).trim();
-  return text || "操作失败";
+  return { text: String(err).trim() };
 };
+
+const renderError = (error: ToolError, t: Translate<keyof typeof messages.en>) =>
+  "code" in error ? t(error.code) : error.text || t("failed");
 
 export const ClaimFeesPage = ({ onConnectWallet }: ToolPageProps) => {
   const { connection } = useConnection();
   const wallet = useWallet();
+  const t = useT(messages);
   const [mint, setMint] = useState("");
   const [scan, setScan] = useState<FeeScan | null>(null);
   const [checking, setChecking] = useState(false);
   const [claiming, setClaiming] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<ToolError | null>(null);
   const [ok, setOk] = useState("");
 
   const check = async () => {
     setChecking(true);
-    setError("");
+    setError(null);
     setOk("");
     setScan(null);
     try {
-      const next = await scanWithheldFees(connection, mint.trim());
-      setScan(next);
-      if (next.accounts.length === 0) {
-        setOk("没有可领取的预扣费用。");
-      }
+      setScan(await scanWithheldFees(connection, mint.trim()));
     } catch (err) {
-      setError(errorText(err));
+      setError(toToolError(err));
     } finally {
       setChecking(false);
     }
@@ -58,7 +63,7 @@ export const ClaimFeesPage = ({ onConnectWallet }: ToolPageProps) => {
   const claim = async () => {
     if (!wallet.publicKey || !scan) return;
     setClaiming(true);
-    setError("");
+    setError(null);
     setOk("");
     try {
       const txs = await buildClaimTransactions(connection, wallet.publicKey, scan);
@@ -68,9 +73,9 @@ export const ClaimFeesPage = ({ onConnectWallet }: ToolPageProps) => {
         await connection.confirmTransaction(sig, "confirmed");
         sigs.push(sig);
       }
-      setOk(`已领取预扣费用。签名：${sigs.join(", ")}`);
+      setOk(t("claimedOk", { sigs: sigs.join(", ") }));
     } catch (err) {
-      setError(errorText(err));
+      setError(toToolError(err));
     } finally {
       setClaiming(false);
     }
@@ -78,16 +83,14 @@ export const ClaimFeesPage = ({ onConnectWallet }: ToolPageProps) => {
 
   return (
     <div className="flex min-w-0 flex-col gap-3" data-tool-id="claim-fees">
-      <p className="text-sm text-muted-foreground">
-        输入 Token-2022 Mint 地址，扫描账户中的 withheld 转账费并领取到当前钱包。
-      </p>
+      <p className="text-sm text-muted-foreground">{t("intro")}</p>
       <WalletNotice onConnect={onConnectWallet} />
       <div className="grid max-w-lg gap-1.5">
-        <Label htmlFor="cf-mint">Token Mint</Label>
+        <Label htmlFor="cf-mint">{t("mintLabel")}</Label>
         <Input
           id="cf-mint"
           value={mint}
-          placeholder="Token-2022 mint address"
+          placeholder={t("mintPlaceholder")}
           onChange={(e) => {
             setMint(e.target.value);
             setScan(null);
@@ -97,7 +100,7 @@ export const ClaimFeesPage = ({ onConnectWallet }: ToolPageProps) => {
       <div className="flex flex-wrap gap-2">
         <Button type="button" disabled={!mint.trim() || checking} onClick={() => void check()}>
           {checking ? <Spinner /> : null}
-          {checking ? "扫描中…" : "扫描费用"}
+          {checking ? t("scanning") : t("scan")}
         </Button>
         <Button
           type="button"
@@ -105,19 +108,22 @@ export const ClaimFeesPage = ({ onConnectWallet }: ToolPageProps) => {
           onClick={() => void claim()}
         >
           {claiming ? <Spinner /> : null}
-          {claiming ? "领取中…" : "领取费用"}
+          {claiming ? t("claiming") : t("claim")}
         </Button>
       </div>
       {scan ? (
         <p className="text-sm text-muted-foreground">
           {scan.accounts.length === 0
-            ? "没有可领取的预扣费用。"
-            : `可领取 ${formatTokenAmount(scan.amount, scan.decimals)}，涉及 ${scan.accounts.length} 个账户。`}
+            ? t("nothing")
+            : t("claimable", {
+                amount: formatTokenAmount(scan.amount, scan.decimals),
+                count: scan.accounts.length,
+              })}
         </p>
       ) : null}
       {error ? (
         <Alert variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
+          <AlertDescription>{renderError(error, t)}</AlertDescription>
         </Alert>
       ) : null}
       {ok ? (

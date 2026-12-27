@@ -13,6 +13,7 @@ sol-tools/
 ├── packages/<id>/     # 独立工具：页面、链上逻辑（UI 统一用 src/shadcn 组件）
 ├── src/shadcn/        # 共享 shadcn/ui 组件（packages 与商店共用）
 ├── src/ui/            # 工具页共用业务组件（如 connect-wallet）
+├── src/i18n/          # 中英文基础：Locale / LocaleProvider / useT；各工具词条在 packages/<id>/messages.ts
 ├── playground/        # 本地单页预览（不进入发布包）
 └── src/pages/registry.ts
 ```
