@@ -2,18 +2,18 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
-import type { ToolPageProps } from "../../src/pages/types";
+import type { ToolPageProps } from "@sol-tools/tools/pages/types";
 import {
   buildCloseTransactions,
   lamportsToSol,
   listEmptyAccounts,
   type EmptyAccount,
 } from "./chain";
-import { Alert, AlertDescription } from "../../src/ui/alert";
-import { Button } from "../../src/ui/button";
-import { Card } from "../../src/ui/card";
-import { Checkbox } from "../../src/ui/checkbox";
-import { Spinner } from "../../src/ui/spinner";
+import { Alert, AlertDescription } from "@sol-tools/tools/ui";
+import { Button } from "@sol-tools/tools/ui";
+import { Card } from "@sol-tools/tools/ui";
+import { Checkbox } from "@sol-tools/tools/ui";
+import { Spinner } from "@sol-tools/tools/ui";
 
 const errorText = (err: unknown): string => {
   if (err instanceof Error) {
