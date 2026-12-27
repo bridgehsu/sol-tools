@@ -1,0 +1,36 @@
+import { defineMessages } from "@/i18n";
+
+export const messages = defineMessages({
+  en: {
+    intro: "Enter a Token-2022 mint address to scan withheld transfer fees and claim them to the connected wallet.",
+    failed: "Operation failed",
+    nothing: "No withheld fees to claim.",
+    claimedOk: "Withheld fees claimed. Signatures: {sigs}",
+    mintLabel: "Token Mint",
+    mintPlaceholder: "Token-2022 mint address",
+    scanning: "Scanning…",
+    scan: "Scan fees",
+    claiming: "Claiming…",
+    claim: "Claim fees",
+    claimable: "Claimable: {amount} across {count} account(s).",
+    invalidMint: "Invalid mint address",
+    mintNotFound: "Mint account not found",
+    notToken2022: "This mint is not a Token-2022 account",
+  },
+  zh: {
+    intro: "输入 Token-2022 Mint 地址，扫描账户中的 withheld 转账费并领取到当前钱包。",
+    failed: "操作失败",
+    nothing: "没有可领取的预扣费用。",
+    claimedOk: "已领取预扣费用。签名：{sigs}",
+    mintLabel: "Token Mint",
+    mintPlaceholder: "Token-2022 Mint 地址",
+    scanning: "扫描中…",
+    scan: "扫描费用",
+    claiming: "领取中…",
+    claim: "领取费用",
+    claimable: "可领取 {amount}，涉及 {count} 个账户。",
+    invalidMint: "Mint 地址格式无效",
+    mintNotFound: "找不到该 Mint 账户",
+    notToken2022: "该 Mint 不是 Token-2022 账户",
+  },
+});

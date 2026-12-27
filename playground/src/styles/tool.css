@@ -1,0 +1,13 @@
+/* 单个工具页：内容区只承载 packages 页面（模拟商店里的嵌入区域） */
+
+.pg__stage {
+  padding: 1.15rem 1.2rem 1.3rem;
+  border: 1px solid rgb(var(--border));
+  border-radius: 1rem;
+  background: rgb(var(--card));
+  box-shadow: 0 10px 30px rgb(24 26 32 / 0.04);
+}
+
+.pg__missing {
+  color: rgb(var(--destructive));
+}

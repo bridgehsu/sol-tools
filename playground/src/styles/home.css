@@ -1,0 +1,74 @@
+/* 首页：标题 + 工具列表 */
+
+.pg__hero {
+  margin-bottom: 1.15rem;
+}
+
+.pg__hero h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+
+.pg__hero p {
+  margin: 0.35rem 0 0;
+  color: rgb(var(--muted-foreground));
+  font-size: 0.875rem;
+}
+
+.pg__list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.pg__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.05rem;
+  border: 1px solid rgb(var(--border));
+  border-radius: 0.9rem;
+  background: rgb(var(--card));
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 1px 0 rgb(24 26 32 / 0.02);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pg__item:hover {
+  border-color: rgb(var(--primary) / 0.35);
+  box-shadow: 0 8px 20px rgb(24 26 32 / 0.05);
+  transform: translateY(-1px);
+}
+
+.pg__item-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.pg__item-main strong {
+  font-size: 0.95rem;
+}
+
+.pg__item-main em {
+  color: rgb(var(--muted-foreground));
+  font-size: 0.78rem;
+  font-style: normal;
+}
+
+.pg__item-path {
+  color: rgb(var(--muted-foreground));
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 760px) {
+  .pg__item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
