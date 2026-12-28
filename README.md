@@ -15,7 +15,7 @@ sol-tools/
 ├── src/ui/            # 工具页共用业务组件：wallet-action-button（需钱包的按钮，未连接时就近提示）、
 │                      #   connect-prompt（内容区连接钱包空状态）、feedback（可关闭的结果提示 + 浏览器链接）、
 │                      #   confirm-dialog（二次确认）、select-list（全选 / 整行勾选 / 骨架屏）、
-│                      #   explorer（按网络生成 Solscan 链接）
+│                      #   section-heading（表单分组标题）、explorer（按网络生成 Solscan 链接）
 ├── src/i18n/          # 中英文基础：Locale / LocaleProvider / useT；各工具词条在 packages/<id>/messages.ts
 ├── playground/        # 本地单页预览（不进入发布包）
 └── src/pages/registry.ts

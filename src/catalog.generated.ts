@@ -42,6 +42,14 @@ export const PACKAGED_TOOL_DOCS: Record<string, PackagedToolDoc> = {
     markdown: "",
     raw: "",
   },
+  "solana-pay-qr": {
+    id: "solana-pay-qr",
+    name: "solana-pay-qr",
+    description: "",
+    version: "",
+    markdown: "",
+    raw: "",
+  },
   "upload-arweave": {
     id: "upload-arweave",
     name: "upload-arweave",
@@ -52,4 +60,4 @@ export const PACKAGED_TOOL_DOCS: Record<string, PackagedToolDoc> = {
   },
 };
 
-export const PACKAGED_TOOL_IDS = ["burn-tokens","claim-fees","close-empty-accounts","create-token","upload-arweave"] as const;
+export const PACKAGED_TOOL_IDS = ["burn-tokens","claim-fees","close-empty-accounts","create-token","solana-pay-qr","upload-arweave"] as const;

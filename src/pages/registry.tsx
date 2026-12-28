@@ -4,6 +4,7 @@ import { BurnTokensPage } from "../../packages/burn-tokens";
 import { ClaimFeesPage } from "../../packages/claim-fees";
 import { CloseEmptyAccountsPage } from "../../packages/close-empty-accounts";
 import { CreateTokenPage } from "../../packages/create-token";
+import { SolanaPayQrPage } from "../../packages/solana-pay-qr";
 import { UploadArweavePage } from "../../packages/upload-arweave";
 import { LocaleProvider } from "@/i18n";
 import { ToolHostProvider } from "@/ui/connect-wallet";
@@ -36,6 +37,7 @@ export const TOOL_PAGES: Record<string, ToolPageComponent> = {
   "create-token": withHost(CreateTokenPage),
   "upload-arweave": withHost(UploadArweavePage),
   "claim-fees": withHost(ClaimFeesPage),
+  "solana-pay-qr": withHost(SolanaPayQrPage),
 };
 
 export const getToolPage = (

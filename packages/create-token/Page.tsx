@@ -15,6 +15,7 @@ import { Separator } from "@/shadcn/separator";
 import { Spinner } from "@/shadcn/spinner";
 import { explorerUrl, shortId, type ExplorerLink } from "@/ui/explorer";
 import { Feedback } from "@/ui/feedback";
+import { SectionHeading } from "@/ui/section-heading";
 import { WalletActionButton } from "@/ui/wallet-action-button";
 
 const errorText = (err: unknown): string => {
@@ -52,18 +53,6 @@ const formatNumber = (value: number, maxFraction = 9) =>
 const maxSupplyFor = (decimals: number) => Number(U64_MAX / 10n ** BigInt(decimals));
 
 const fieldError = "border-destructive focus-visible:ring-destructive";
-
-const SectionHeading = ({ index, title, desc }: { index: number; title: string; desc: string }) => (
-  <div className="flex items-start gap-2.5">
-    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-primary/10 text-[11px] font-semibold text-primary">
-      {index}
-    </span>
-    <div className="grid gap-0.5">
-      <h3 className="text-sm font-semibold leading-5">{title}</h3>
-      <p className="text-xs text-muted-foreground">{desc}</p>
-    </div>
-  </div>
-);
 
 /** 快捷取值胶囊：选中态与当前输入值一致时高亮 */
 const QuickPick = ({

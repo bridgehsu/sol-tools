@@ -27,6 +27,10 @@ export const TOOL_META: Record<string, Record<Locale, ToolMeta>> = {
     zh: { name: "领取费用", hint: "领取 Token-2022 预扣转账费" },
     en: { name: "Claim fees", hint: "Claim Token-2022 withheld transfer fees" },
   },
+  "solana-pay-qr": {
+    zh: { name: "Solana Pay 收款码", hint: "生成收款链接与二维码" },
+    en: { name: "Solana Pay QR", hint: "Generate payment links and QR codes" },
+  },
 };
 
 export const getToolMeta = (id: string, locale: Locale): ToolMeta | null =>
