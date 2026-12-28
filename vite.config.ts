@@ -10,10 +10,8 @@ export default defineConfig({
   root: path.join(root, "playground"),
   plugins: [react(), nodePolyfills({ globals: { Buffer: true, global: true, process: true } })],
   resolve: {
-    alias: [
-      { find: "@sol-tools/tools", replacement: path.join(root, "src") },
-      { find: /^@\//, replacement: `${path.join(root, "src")}/` },
-    ],
+    // 本包会以源码形式被 solskills.com 引入，内部只能用相对路径，不要加 "@/" 别名
+    alias: [{ find: "@sol-tools/tools", replacement: path.join(root, "src") }],
   },
   css: {
     postcss: root,

@@ -1,5 +1,5 @@
-import { useT } from "@/i18n";
-import { getToolPage } from "@/pages/registry";
+import { useT } from "../../../src/i18n";
+import { getToolPage } from "../../../src/pages/registry";
 import { useHeaderInset } from "../hooks/useHeaderInset";
 import { messages } from "../i18n/messages";
 import { useAppLocale } from "../provider";

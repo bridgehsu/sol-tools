@@ -13,7 +13,7 @@ import {
   RefreshCw,
   TriangleAlert,
 } from "lucide-react";
-import type { ToolPageProps } from "@/pages/types";
+import type { ToolPageProps } from "../../src/pages/types";
 import {
   MAX_DECIMALS,
   buildTransferUrl,
@@ -27,22 +27,22 @@ import {
   type TokenChoice,
 } from "./pay";
 import { messages } from "./messages";
-import { useT } from "@/i18n";
-import { Button } from "@/shadcn/button";
-import { cn } from "@/shadcn/cn";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/shadcn/collapsible";
-import { Input } from "@/shadcn/input";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/shadcn/input-group";
-import { Label } from "@/shadcn/label";
-import { Separator } from "@/shadcn/separator";
-import { Skeleton } from "@/shadcn/skeleton";
-import { Spinner } from "@/shadcn/spinner";
-import { Switch } from "@/shadcn/switch";
-import { ToggleGroup, ToggleGroupItem } from "@/shadcn/toggle-group";
-import { clusterOf, shortId, txLinks, type ExplorerLink } from "@/ui/explorer";
-import { Feedback } from "@/ui/feedback";
-import { SectionHeading } from "@/ui/section-heading";
-import { WalletActionButton } from "@/ui/wallet-action-button";
+import { useT } from "../../src/i18n";
+import { Button } from "../../src/shadcn/button";
+import { cn } from "../../src/shadcn/cn";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../src/shadcn/collapsible";
+import { Input } from "../../src/shadcn/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "../../src/shadcn/input-group";
+import { Label } from "../../src/shadcn/label";
+import { Separator } from "../../src/shadcn/separator";
+import { Skeleton } from "../../src/shadcn/skeleton";
+import { Spinner } from "../../src/shadcn/spinner";
+import { Switch } from "../../src/shadcn/switch";
+import { ToggleGroup, ToggleGroupItem } from "../../src/shadcn/toggle-group";
+import { clusterOf, shortId, txLinks, type ExplorerLink } from "../../src/ui/explorer";
+import { Feedback } from "../../src/ui/feedback";
+import { SectionHeading } from "../../src/ui/section-heading";
+import { WalletActionButton } from "../../src/ui/wallet-action-button";
 
 const POLL_INTERVAL = 3000;
 

@@ -1,4 +1,4 @@
-import { defineMessages } from "@/i18n";
+import { defineMessages } from "../../src/i18n";
 
 export const messages = defineMessages({
   en: {

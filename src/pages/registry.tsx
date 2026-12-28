@@ -6,8 +6,8 @@ import { CloseEmptyAccountsPage } from "../../packages/close-empty-accounts";
 import { CreateTokenPage } from "../../packages/create-token";
 import { SolanaPayQrPage } from "../../packages/solana-pay-qr";
 import { UploadArweavePage } from "../../packages/upload-arweave";
-import { LocaleProvider } from "@/i18n";
-import { ToolHostProvider } from "@/ui/connect-wallet";
+import { LocaleProvider } from "../i18n";
+import { ToolHostProvider } from "../ui/connect-wallet";
 import type { ToolPageComponent, ToolPageProps } from "./types";
 
 /**

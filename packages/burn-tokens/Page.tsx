@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
-import type { ToolPageProps } from "@/pages/types";
+import type { ToolPageProps } from "../../src/pages/types";
 import {
   buildBurnTransactions,
   formatAmount,
@@ -10,14 +10,14 @@ import {
   type TokenHolding,
 } from "./chain";
 import { messages } from "./messages";
-import { useT } from "@/i18n";
-import { Spinner } from "@/shadcn/spinner";
-import { ConfirmDialog } from "@/ui/confirm-dialog";
-import { ConnectPrompt } from "@/ui/connect-prompt";
-import { explorerUrl, shortId, txLinks, type ExplorerLink } from "@/ui/explorer";
-import { Feedback } from "@/ui/feedback";
-import { SelectList } from "@/ui/select-list";
-import { WalletActionButton } from "@/ui/wallet-action-button";
+import { useT } from "../../src/i18n";
+import { Spinner } from "../../src/shadcn/spinner";
+import { ConfirmDialog } from "../../src/ui/confirm-dialog";
+import { ConnectPrompt } from "../../src/ui/connect-prompt";
+import { explorerUrl, shortId, txLinks, type ExplorerLink } from "../../src/ui/explorer";
+import { Feedback } from "../../src/ui/feedback";
+import { SelectList } from "../../src/ui/select-list";
+import { WalletActionButton } from "../../src/ui/wallet-action-button";
 
 const errorText = (err: unknown): string => {
   if (err instanceof Error) {

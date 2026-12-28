@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { LOCALES, LocaleProvider as ToolLocaleProvider, type Locale } from "@/i18n";
+import { LOCALES, LocaleProvider as ToolLocaleProvider, type Locale } from "../../../src/i18n";
 
 const STORAGE_KEY = "sol-tools:locale";
 

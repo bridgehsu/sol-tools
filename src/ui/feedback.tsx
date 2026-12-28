@@ -2,9 +2,9 @@
 
 import type { ReactNode } from "react";
 import { CircleAlert, CircleCheck, ExternalLink, X } from "lucide-react";
-import { defineMessages, useT } from "@/i18n";
-import { Alert, AlertDescription } from "@/shadcn/alert";
-import { cn } from "@/shadcn/cn";
+import { defineMessages, useT } from "../i18n";
+import { Alert, AlertDescription } from "../shadcn/alert";
+import { cn } from "../shadcn/cn";
 import type { ExplorerLink } from "./explorer";
 
 const messages = defineMessages({

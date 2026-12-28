@@ -3,10 +3,10 @@
 import type { ReactNode } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { Wallet } from "lucide-react";
-import { defineMessages, useT } from "@/i18n";
-import { Button } from "@/shadcn/button";
-import { cn } from "@/shadcn/cn";
-import { Spinner } from "@/shadcn/spinner";
+import { defineMessages, useT } from "../i18n";
+import { Button } from "../shadcn/button";
+import { cn } from "../shadcn/cn";
+import { Spinner } from "../shadcn/spinner";
 import { useHostConnect } from "./connect-wallet";
 
 const messages = defineMessages({

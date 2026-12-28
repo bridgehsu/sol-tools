@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type DragEvent, type KeyboardEvent } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { Check, Copy, FileJson, Upload, X } from "lucide-react";
-import type { ToolPageProps } from "@/pages/types";
+import type { ToolPageProps } from "../../src/pages/types";
 import {
   UploadError,
   estimateUploadCostSol,
@@ -11,12 +11,12 @@ import {
   type UploadNetwork,
 } from "./chain";
 import { messages } from "./messages";
-import { useT, type Translate } from "@/i18n";
-import { Button } from "@/shadcn/button";
-import { cn } from "@/shadcn/cn";
-import { Spinner } from "@/shadcn/spinner";
-import { Feedback } from "@/ui/feedback";
-import { WalletActionButton } from "@/ui/wallet-action-button";
+import { useT, type Translate } from "../../src/i18n";
+import { Button } from "../../src/shadcn/button";
+import { cn } from "../../src/shadcn/cn";
+import { Spinner } from "../../src/shadcn/spinner";
+import { Feedback } from "../../src/ui/feedback";
+import { WalletActionButton } from "../../src/ui/wallet-action-button";
 
 type ToolError = { code: UploadError["code"] } | { text: string };
 

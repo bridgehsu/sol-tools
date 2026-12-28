@@ -1,4 +1,4 @@
-import { defineMessages } from "@/i18n";
+import { defineMessages } from "../../../src/i18n";
 
 /** playground 壳层文案（工具页文案在各 packages/<id>/messages.ts） */
 export const messages = defineMessages({

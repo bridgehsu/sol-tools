@@ -1,6 +1,6 @@
 import { useWallet } from "@solana/wallet-adapter-react";
-import { useT } from "@/i18n";
-import { useConnectWallet } from "@/ui/connect-wallet";
+import { useT } from "../../../../src/i18n";
+import { useConnectWallet } from "../../../../src/ui/connect-wallet";
 import { messages } from "../../i18n/messages";
 
 const shortAddress = (addr: string) => `${addr.slice(0, 4)}…${addr.slice(-4)}`;

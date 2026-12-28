@@ -1,4 +1,4 @@
-import { useT } from "@/i18n";
+import { useT } from "../../../../src/i18n";
 import { NETWORKS } from "../../config/network";
 import { messages } from "../../i18n/messages";
 import { useNetwork } from "../../provider";

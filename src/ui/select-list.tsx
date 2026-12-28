@@ -1,10 +1,10 @@
 "use client";
 
 import { useId, type ReactNode } from "react";
-import { defineMessages, useT } from "@/i18n";
-import { Checkbox } from "@/shadcn/checkbox";
-import { cn } from "@/shadcn/cn";
-import { Skeleton } from "@/shadcn/skeleton";
+import { defineMessages, useT } from "../i18n";
+import { Checkbox } from "../shadcn/checkbox";
+import { cn } from "../shadcn/cn";
+import { Skeleton } from "../shadcn/skeleton";
 
 const messages = defineMessages({
   en: { selectAll: "Select all", selectedCount: "{count} / {total} selected" },

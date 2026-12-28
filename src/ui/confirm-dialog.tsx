@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { defineMessages, useT } from "@/i18n";
+import { defineMessages, useT } from "../i18n";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -11,8 +11,8 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/shadcn/alert-dialog";
-import { buttonVariants } from "@/shadcn/button";
+} from "../shadcn/alert-dialog";
+import { buttonVariants } from "../shadcn/button";
 
 const messages = defineMessages({
   en: { cancel: "Cancel", confirm: "Confirm" },

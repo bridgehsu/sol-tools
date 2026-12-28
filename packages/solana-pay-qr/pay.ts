@@ -1,6 +1,6 @@
 import { Connection, Keypair, PublicKey } from "@solana/web3.js";
 import QRCode from "qrcode";
-import type { Cluster } from "@/ui/explorer";
+import type { Cluster } from "../../src/ui/explorer";
 
 export type TokenChoice = "sol" | "usdc" | "custom";
 

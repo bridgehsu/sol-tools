@@ -3,10 +3,10 @@
 import { forwardRef, useId, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { Wallet } from "lucide-react";
-import { defineMessages, useT } from "@/i18n";
-import { Button, type ButtonProps } from "@/shadcn/button";
-import { Popover, PopoverAnchor, PopoverArrow, PopoverContent } from "@/shadcn/popover";
-import { Spinner } from "@/shadcn/spinner";
+import { defineMessages, useT } from "../i18n";
+import { Button, type ButtonProps } from "../shadcn/button";
+import { Popover, PopoverAnchor, PopoverArrow, PopoverContent } from "../shadcn/popover";
+import { Spinner } from "../shadcn/spinner";
 import { useHostConnect, useOverlayPadding } from "./connect-wallet";
 
 const messages = defineMessages({

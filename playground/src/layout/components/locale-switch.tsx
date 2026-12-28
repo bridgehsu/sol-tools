@@ -1,4 +1,4 @@
-import { useT, type Locale } from "@/i18n";
+import { useT, type Locale } from "../../../../src/i18n";
 import { messages } from "../../i18n/messages";
 import { useAppLocale } from "../../provider";
 

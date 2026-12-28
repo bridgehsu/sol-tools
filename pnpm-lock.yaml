@@ -101,6 +101,9 @@ importers:
       '@solana/spl-token':
         specifier: ^0.4.9
         version: 0.4.15(@solana/web3.js@1.99.0(bufferutil@4.3.0)(typescript@5.9.3)(utf-8-validate@6.2.0))(bufferutil@4.3.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@5.9.3)(utf-8-validate@6.2.0)
+      '@types/qrcode':
+        specifier: ^1.5.6
+        version: 1.5.6
       buffer:
         specifier: ^6.0.3
         version: 6.0.3
@@ -165,9 +168,6 @@ importers:
       '@solana/web3.js':
         specifier: ^1.95.4
         version: 1.99.0(bufferutil@4.3.0)(typescript@5.9.3)(utf-8-validate@6.2.0)
-      '@types/qrcode':
-        specifier: ^1.5.6
-        version: 1.5.6
       '@types/react':
         specifier: ^18.3.12
         version: 18.3.33

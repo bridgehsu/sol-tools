@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { Check, CircleCheck, ExternalLink, Search, X } from "lucide-react";
-import type { ToolPageProps } from "@/pages/types";
+import type { ToolPageProps } from "../../src/pages/types";
 import {
   ClaimFeesError,
   buildClaimTransactions,
@@ -12,22 +12,22 @@ import {
   type FeeScan,
 } from "./chain";
 import { messages } from "./messages";
-import { useT, type Translate } from "@/i18n";
-import { Badge } from "@/shadcn/badge";
-import { Button } from "@/shadcn/button";
-import { cn } from "@/shadcn/cn";
+import { useT, type Translate } from "../../src/i18n";
+import { Badge } from "../../src/shadcn/badge";
+import { Button } from "../../src/shadcn/button";
+import { cn } from "../../src/shadcn/cn";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@/shadcn/input-group";
-import { Label } from "@/shadcn/label";
-import { Skeleton } from "@/shadcn/skeleton";
-import { Spinner } from "@/shadcn/spinner";
-import { explorerUrl, shortId, txLinks, type ExplorerLink } from "@/ui/explorer";
-import { Feedback } from "@/ui/feedback";
-import { WalletActionButton } from "@/ui/wallet-action-button";
+} from "../../src/shadcn/input-group";
+import { Label } from "../../src/shadcn/label";
+import { Skeleton } from "../../src/shadcn/skeleton";
+import { Spinner } from "../../src/shadcn/spinner";
+import { explorerUrl, shortId, txLinks, type ExplorerLink } from "../../src/ui/explorer";
+import { Feedback } from "../../src/ui/feedback";
+import { WalletActionButton } from "../../src/ui/wallet-action-button";
 
 type ToolError = { code: ClaimFeesError["code"] } | { text: string };
 type Progress = { current: number; total: number };

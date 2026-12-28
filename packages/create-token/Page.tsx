@@ -3,20 +3,20 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { LAMPORTS_PER_SOL } from "@solana/web3.js";
-import type { ToolPageProps } from "@/pages/types";
+import type { ToolPageProps } from "../../src/pages/types";
 import { U64_MAX, buildCreateTokenTx, estimateCreateCostLamports } from "./chain";
 import { messages } from "./messages";
-import { useT } from "@/i18n";
-import { cn } from "@/shadcn/cn";
-import { Input } from "@/shadcn/input";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/shadcn/input-group";
-import { Label } from "@/shadcn/label";
-import { Separator } from "@/shadcn/separator";
-import { Spinner } from "@/shadcn/spinner";
-import { explorerUrl, shortId, type ExplorerLink } from "@/ui/explorer";
-import { Feedback } from "@/ui/feedback";
-import { SectionHeading } from "@/ui/section-heading";
-import { WalletActionButton } from "@/ui/wallet-action-button";
+import { useT } from "../../src/i18n";
+import { cn } from "../../src/shadcn/cn";
+import { Input } from "../../src/shadcn/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "../../src/shadcn/input-group";
+import { Label } from "../../src/shadcn/label";
+import { Separator } from "../../src/shadcn/separator";
+import { Spinner } from "../../src/shadcn/spinner";
+import { explorerUrl, shortId, type ExplorerLink } from "../../src/ui/explorer";
+import { Feedback } from "../../src/ui/feedback";
+import { SectionHeading } from "../../src/ui/section-heading";
+import { WalletActionButton } from "../../src/ui/wallet-action-button";
 
 const errorText = (err: unknown): string => {
   if (err instanceof Error) {

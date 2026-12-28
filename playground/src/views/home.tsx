@@ -1,5 +1,5 @@
-import { listPackagedToolIds } from "@/index";
-import { useT } from "@/i18n";
+import { listPackagedToolIds } from "../../../src/index";
+import { useT } from "../../../src/i18n";
 import { RouteLink } from "../components/route-link";
 import { getToolMeta } from "../config/tools";
 import { messages } from "../i18n/messages";
