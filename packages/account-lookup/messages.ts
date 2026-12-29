@@ -1,0 +1,36 @@
+import { defineMessages } from "../../src/i18n";
+
+export const messages = defineMessages({
+  en: {
+    intro: "Look up any Solana address: balance, owner program, and parsed account data when the RPC can decode it.",
+    address: "Address",
+    lookup: "Look up",
+    looking: "Looking up…",
+    failed: "Lookup failed",
+    missing: "This address has no account on the current network.",
+    balance: "Balance",
+    owner: "Owner program",
+    executable: "Executable",
+    yes: "Yes",
+    no: "No",
+    kind: "Parsed type",
+    data: "Account data",
+    raw: "Raw account",
+  },
+  zh: {
+    intro: "查询任意 Solana 地址：余额、所属程序，以及 RPC 能解析时的账户数据。",
+    address: "地址",
+    lookup: "查询",
+    looking: "查询中…",
+    failed: "查询失败",
+    missing: "当前网络上这个地址没有账户。",
+    balance: "余额",
+    owner: "所属程序",
+    executable: "可执行",
+    yes: "是",
+    no: "否",
+    kind: "解析类型",
+    data: "账户数据",
+    raw: "原始账户",
+  },
+});

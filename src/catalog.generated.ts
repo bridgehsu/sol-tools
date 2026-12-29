@@ -10,6 +10,14 @@ export type PackagedToolDoc = {
 };
 
 export const PACKAGED_TOOL_DOCS: Record<string, PackagedToolDoc> = {
+  "account-lookup": {
+    id: "account-lookup",
+    name: "account-lookup",
+    description: "",
+    version: "",
+    markdown: "",
+    raw: "",
+  },
   "address-lookup-table": {
     id: "address-lookup-table",
     name: "address-lookup-table",
@@ -74,6 +82,14 @@ export const PACKAGED_TOOL_DOCS: Record<string, PackagedToolDoc> = {
     markdown: "",
     raw: "",
   },
+  "format-check": {
+    id: "format-check",
+    name: "format-check",
+    description: "",
+    version: "",
+    markdown: "",
+    raw: "",
+  },
   "freeze-account": {
     id: "freeze-account",
     name: "freeze-account",
@@ -101,6 +117,14 @@ export const PACKAGED_TOOL_DOCS: Record<string, PackagedToolDoc> = {
   "multi-sender": {
     id: "multi-sender",
     name: "multi-sender",
+    description: "",
+    version: "",
+    markdown: "",
+    raw: "",
+  },
+  "network-status": {
+    id: "network-status",
+    name: "network-status",
     description: "",
     version: "",
     markdown: "",
@@ -146,6 +170,14 @@ export const PACKAGED_TOOL_DOCS: Record<string, PackagedToolDoc> = {
     markdown: "",
     raw: "",
   },
+  "sol-convert": {
+    id: "sol-convert",
+    name: "sol-convert",
+    description: "",
+    version: "",
+    markdown: "",
+    raw: "",
+  },
   "solana-pay-qr": {
     id: "solana-pay-qr",
     name: "solana-pay-qr",
@@ -157,6 +189,14 @@ export const PACKAGED_TOOL_DOCS: Record<string, PackagedToolDoc> = {
   "stake-accounts": {
     id: "stake-accounts",
     name: "stake-accounts",
+    description: "",
+    version: "",
+    markdown: "",
+    raw: "",
+  },
+  "stake-sol": {
+    id: "stake-sol",
+    name: "stake-sol",
     description: "",
     version: "",
     markdown: "",
@@ -178,9 +218,25 @@ export const PACKAGED_TOOL_DOCS: Record<string, PackagedToolDoc> = {
     markdown: "",
     raw: "",
   },
+  "transfer": {
+    id: "transfer",
+    name: "transfer",
+    description: "",
+    version: "",
+    markdown: "",
+    raw: "",
+  },
   "tx-inspector": {
     id: "tx-inspector",
     name: "tx-inspector",
+    description: "",
+    version: "",
+    markdown: "",
+    raw: "",
+  },
+  "tx-lookup": {
+    id: "tx-lookup",
+    name: "tx-lookup",
     description: "",
     version: "",
     markdown: "",
@@ -202,6 +258,14 @@ export const PACKAGED_TOOL_DOCS: Record<string, PackagedToolDoc> = {
     markdown: "",
     raw: "",
   },
+  "wallet-holdings": {
+    id: "wallet-holdings",
+    name: "wallet-holdings",
+    description: "",
+    version: "",
+    markdown: "",
+    raw: "",
+  },
   "wrap-sol": {
     id: "wrap-sol",
     name: "wrap-sol",
@@ -212,4 +276,4 @@ export const PACKAGED_TOOL_DOCS: Record<string, PackagedToolDoc> = {
   },
 };
 
-export const PACKAGED_TOOL_IDS = ["address-lookup-table","burn-tokens","claim-fees","close-empty-accounts","create-token","create-token-2022","derive-address","devnet-faucet","freeze-account","holder-snapshot","mint-tokens","multi-sender","priority-fees","revoke-authority","revoke-delegates","send-memo","sign-message","solana-pay-qr","stake-accounts","token-inspector","token-metadata","tx-inspector","upload-arweave","vanity-address","wrap-sol"] as const;
+export const PACKAGED_TOOL_IDS = ["account-lookup","address-lookup-table","burn-tokens","claim-fees","close-empty-accounts","create-token","create-token-2022","derive-address","devnet-faucet","format-check","freeze-account","holder-snapshot","mint-tokens","multi-sender","network-status","priority-fees","revoke-authority","revoke-delegates","send-memo","sign-message","sol-convert","solana-pay-qr","stake-accounts","stake-sol","token-inspector","token-metadata","transfer","tx-inspector","tx-lookup","upload-arweave","vanity-address","wallet-holdings","wrap-sol"] as const;

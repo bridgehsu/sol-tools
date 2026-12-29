@@ -1,0 +1,36 @@
+import { defineMessages } from "../../src/i18n";
+
+export const messages = defineMessages({
+  en: {
+    intro: "List the SOL balance and non-zero SPL / Token-2022 holdings of a wallet. Leave the address empty to use the connected wallet.",
+    address: "Wallet address",
+    useConnected: "Use connected wallet",
+    lookup: "Load holdings",
+    loading: "Loading…",
+    failed: "Could not load holdings",
+    sol: "SOL",
+    empty: "This wallet holds no tokens with a balance.",
+    mint: "Mint",
+    amount: "Amount",
+    program: "Program",
+    spl: "SPL Token",
+    token2022: "Token-2022",
+    count: "{count} tokens",
+  },
+  zh: {
+    intro: "列出一个钱包的 SOL 余额，以及余额不为 0 的 SPL / Token-2022 持仓。地址留空时使用当前连接的钱包。",
+    address: "钱包地址",
+    useConnected: "使用当前钱包",
+    lookup: "加载持仓",
+    loading: "加载中…",
+    failed: "无法加载持仓",
+    sol: "SOL",
+    empty: "这个钱包没有余额不为 0 的代币。",
+    mint: "Mint",
+    amount: "数量",
+    program: "程序",
+    spl: "SPL Token",
+    token2022: "Token-2022",
+    count: "{count} 个代币",
+  },
+});

@@ -107,6 +107,38 @@ export const TOOL_META: Record<string, Record<Locale, ToolMeta>> = {
     zh: { name: "包装 SOL", hint: "SOL ↔ wSOL 互转" },
     en: { name: "Wrap SOL", hint: "Convert between SOL and wSOL" },
   },
+  transfer: {
+    zh: { name: "单笔转账", hint: "发送 SOL 或代币" },
+    en: { name: "Transfer", hint: "Send SOL or a token" },
+  },
+  "tx-lookup": {
+    zh: { name: "查询交易", hint: "按签名查看交易" },
+    en: { name: "Transaction lookup", hint: "Look up a transaction by signature" },
+  },
+  "account-lookup": {
+    zh: { name: "查询地址", hint: "查看任意账户" },
+    en: { name: "Account lookup", hint: "Inspect any address" },
+  },
+  "wallet-holdings": {
+    zh: { name: "钱包持仓", hint: "列出 SOL 与代币" },
+    en: { name: "Wallet holdings", hint: "List SOL and token balances" },
+  },
+  "stake-sol": {
+    zh: { name: "新建质押", hint: "创建并委托质押账户" },
+    en: { name: "Stake SOL", hint: "Create and delegate a stake account" },
+  },
+  "network-status": {
+    zh: { name: "网络状态", hint: "查看 slot、epoch 与 TPS" },
+    en: { name: "Network status", hint: "Slot, epoch and throughput" },
+  },
+  "format-check": {
+    zh: { name: "格式校验", hint: "校验地址、签名或交易" },
+    en: { name: "Format check", hint: "Validate an address, signature or transaction" },
+  },
+  "sol-convert": {
+    zh: { name: "SOL 换算", hint: "SOL 与 lamports 互转" },
+    en: { name: "SOL converter", hint: "Convert SOL and lamports" },
+  },
 };
 
 export const getToolMeta = (id: string, locale: Locale): ToolMeta | null =>
