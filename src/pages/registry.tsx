@@ -1,11 +1,30 @@
 "use client";
 
+import { AddressLookupTablePage } from "../../packages/address-lookup-table";
 import { BurnTokensPage } from "../../packages/burn-tokens";
 import { ClaimFeesPage } from "../../packages/claim-fees";
 import { CloseEmptyAccountsPage } from "../../packages/close-empty-accounts";
+import { CreateToken2022Page } from "../../packages/create-token-2022";
 import { CreateTokenPage } from "../../packages/create-token";
+import { DeriveAddressPage } from "../../packages/derive-address";
+import { DevnetFaucetPage } from "../../packages/devnet-faucet";
+import { FreezeAccountPage } from "../../packages/freeze-account";
+import { HolderSnapshotPage } from "../../packages/holder-snapshot";
+import { MintTokensPage } from "../../packages/mint-tokens";
+import { MultiSenderPage } from "../../packages/multi-sender";
+import { PriorityFeesPage } from "../../packages/priority-fees";
+import { RevokeAuthorityPage } from "../../packages/revoke-authority";
+import { RevokeDelegatesPage } from "../../packages/revoke-delegates";
+import { SendMemoPage } from "../../packages/send-memo";
+import { SignMessagePage } from "../../packages/sign-message";
 import { SolanaPayQrPage } from "../../packages/solana-pay-qr";
+import { StakeAccountsPage } from "../../packages/stake-accounts";
+import { TokenInspectorPage } from "../../packages/token-inspector";
+import { TokenMetadataPage } from "../../packages/token-metadata";
+import { TxInspectorPage } from "../../packages/tx-inspector";
 import { UploadArweavePage } from "../../packages/upload-arweave";
+import { VanityAddressPage } from "../../packages/vanity-address";
+import { WrapSolPage } from "../../packages/wrap-sol";
 import { LocaleProvider } from "../i18n";
 import { ToolHostProvider } from "../ui/connect-wallet";
 import type { ToolPageComponent, ToolPageProps } from "./types";
@@ -32,12 +51,31 @@ const withHost = (Page: ToolPageComponent): ToolPageComponent => {
 
 /** 工具 id → 独立页面组件（各工具布局不同） */
 export const TOOL_PAGES: Record<string, ToolPageComponent> = {
-  "close-empty-accounts": withHost(CloseEmptyAccountsPage),
+  "address-lookup-table": withHost(AddressLookupTablePage),
   "burn-tokens": withHost(BurnTokensPage),
-  "create-token": withHost(CreateTokenPage),
-  "upload-arweave": withHost(UploadArweavePage),
   "claim-fees": withHost(ClaimFeesPage),
+  "close-empty-accounts": withHost(CloseEmptyAccountsPage),
+  "create-token": withHost(CreateTokenPage),
+  "create-token-2022": withHost(CreateToken2022Page),
+  "derive-address": withHost(DeriveAddressPage),
+  "devnet-faucet": withHost(DevnetFaucetPage),
+  "freeze-account": withHost(FreezeAccountPage),
+  "holder-snapshot": withHost(HolderSnapshotPage),
+  "mint-tokens": withHost(MintTokensPage),
+  "multi-sender": withHost(MultiSenderPage),
+  "priority-fees": withHost(PriorityFeesPage),
+  "revoke-authority": withHost(RevokeAuthorityPage),
+  "revoke-delegates": withHost(RevokeDelegatesPage),
+  "send-memo": withHost(SendMemoPage),
+  "sign-message": withHost(SignMessagePage),
   "solana-pay-qr": withHost(SolanaPayQrPage),
+  "stake-accounts": withHost(StakeAccountsPage),
+  "token-inspector": withHost(TokenInspectorPage),
+  "token-metadata": withHost(TokenMetadataPage),
+  "tx-inspector": withHost(TxInspectorPage),
+  "upload-arweave": withHost(UploadArweavePage),
+  "vanity-address": withHost(VanityAddressPage),
+  "wrap-sol": withHost(WrapSolPage),
 };
 
 export const getToolPage = (
